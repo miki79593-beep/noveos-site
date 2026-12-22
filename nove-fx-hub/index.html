@@ -162,6 +162,7 @@ footer a:hover{color:var(--cyan)}
   .btn,.card{transition:none}
 }
 
+.fshot{display:block;width:100%;height:auto;margin-top:18px;border-radius:10px;border:1px solid var(--line)}
 .shot{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(0,210,255,.35)}
 .draft{background:#3a2a00;color:#ffd27a;text-align:center;font-size:.82rem;padding:6px 12px;border-bottom:1px solid #6b4a00}
 .todo{background:rgba(255,170,0,.16);color:var(--gold);padding:0 6px;border-radius:4px;font-size:.8em;font-weight:700}
@@ -200,10 +201,10 @@ footer a:hover{color:var(--cyan)}
 <section id="features" aria-labelledby="f-title"><div class="wrap">
   <div class="sec-head rv"><p class="en">Features</p><h2 id="f-title">できること</h2></div>
   <div class="cards">
-    <article class="card rv"><span class="num en">01</span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00d2ff" stroke-width="1.5" aria-hidden="true"><path d="M3 17l5-6 4 4 8-9"/><path d="M3 21h18"/></svg><h3>4分割のチャートで、時間足を並べて見る</h3><p>1分から月足まで、通貨ペアと時間足を4つの枠に並べます。一目均衡表（雲）・移動平均・RSI・MACD・ボリンジャーバンドを、枠ごとに切り替えられます。</p></article>
-    <article class="card rv"><span class="num en">02</span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00d2ff" stroke-width="1.5" aria-hidden="true"><path d="M3 17l5-6 4 4 8-9"/><path d="M3 21h18"/></svg><h3>4つの指標がそろった足に、▲▼の印</h3><p>一目・EMA・RSI・MACD の4つが同じ向きにそろった足に印を付けます。ただし、印のあとに動く向きの当たる割合は、過去の実測で45〜53%。印がない時とほぼ同じです。</p></article>
-    <article class="card rv"><span class="num en">03</span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00d2ff" stroke-width="1.5" aria-hidden="true"><path d="M3 17l5-6 4 4 8-9"/><path d="M3 21h18"/></svg><h3>節目の地図と、数量・損切り幅の計算機</h3><p>価格帯の重なりを地図にして出し、持ち金と許容する損から数量を計算し、値幅（ATR）から損切りの幅の目安を出します。</p></article>
-    <article class="card rv"><span class="num en">04</span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00d2ff" stroke-width="1.5" aria-hidden="true"><path d="M3 17l5-6 4 4 8-9"/><path d="M3 21h18"/></svg><h3>通貨の強さ・ニュースの帯・知らせ</h3><p>通貨ごとの強さを並べ、ニュースの見出しを下の帯に流します。4つの指標がそろった時などは、知らせの一覧で伝えます。</p></article>
+    <article class="card rv"><span class="num en">01</span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00d2ff" stroke-width="1.5" aria-hidden="true"><path d="M3 17l5-6 4 4 8-9"/><path d="M3 21h18"/></svg><h3>4分割のチャートで、時間足を並べて見る</h3><p>1分から月足まで、通貨ペアと時間足を4つの枠に並べます。一目均衡表（雲）・移動平均・RSI・MACD・ボリンジャーバンドを、枠ごとに切り替えられます。</p><img class="fshot" src="feat1.jpg" alt="4分割のチャート。左上に5分足、右上に15分足、左下に1時間足、右下に4時間足を並べ、雲・移動平均を重ねた画面" width="1096" height="694" loading="lazy"></article>
+    <article class="card rv"><span class="num en">02</span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00d2ff" stroke-width="1.5" aria-hidden="true"><path d="M3 17l5-6 4 4 8-9"/><path d="M3 21h18"/></svg><h3>4つの指標がそろった足に、▲▼の印</h3><p>一目・EMA・RSI・MACD の4つが同じ向きにそろった足に印を付けます。ただし、印のあとに動く向きの当たる割合は、過去の実測で45〜53%。印がない時とほぼ同じです。</p><img class="fshot" src="feat2.jpg" alt="5分足のチャート。一目均衡表の雲と移動平均の上に、4つの指標がそろった足の▲▼の印が付いた画面" width="546" height="328" loading="lazy"></article>
+    <article class="card rv"><span class="num en">03</span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00d2ff" stroke-width="1.5" aria-hidden="true"><path d="M3 17l5-6 4 4 8-9"/><path d="M3 21h18"/></svg><h3>節目の地図と、数量・損切り幅の計算機</h3><p>価格帯の重なりを地図にして出し、持ち金と許容する損から数量を計算し、値幅（ATR）から損切りの幅の目安を出します。</p><img class="fshot" src="feat3.jpg" alt="節目の地図。利確と損切りの価格を一覧にし、損切りに合わせた数量の計算機を表示した画面" width="828" height="548" loading="lazy"></article>
+    <article class="card rv"><span class="num en">04</span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00d2ff" stroke-width="1.5" aria-hidden="true"><path d="M3 17l5-6 4 4 8-9"/><path d="M3 21h18"/></svg><h3>通貨の強さ・ニュースの帯・知らせ</h3><p>通貨ごとの強さを並べ、ニュースの見出しを下の帯に流します。4つの指標がそろった時などは、知らせの一覧で伝えます。</p><img class="fshot" src="feat4.jpg" alt="左上に通貨ごとの強さの棒グラフ、右に1時間足のチャート。最下段はニュースの帯（他社の見出しは伏せています）" width="724" height="412" loading="lazy"></article>
   </div>
 </div></section>
 <hr class="rule">
