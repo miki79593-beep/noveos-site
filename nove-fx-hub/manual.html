@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOVE FX HUB 使い方マニュアル | NOVE∞</title>
+<meta name="theme-color" content="#04060d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;family=Orbitron:wght@500;700&amp;family=Inter:wght@300;400;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04060d;--bg2:#070b17;--fg:#e9ecf5;--mute:#8d93ab;--line:rgba(140,160,210,.16);
+  --cyan:#00d2ff;--cyan-dim:rgba(0,210,255,.18);--gold:#ffaa00;--gold-soft:#e8c27a;--card:rgba(13,17,32,.72)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0;background:var(--bg);color:var(--fg)}
+body{font-family:"Zen Kaku Gothic New","Noto Sans JP","Hiragino Sans",system-ui,sans-serif;line-height:1.9;font-size:16px;overflow-x:hidden;
+  background:radial-gradient(1200px 600px at 50% -10%,rgba(0,90,140,.22),transparent 60%),linear-gradient(180deg,var(--bg) 0%,var(--bg2) 50%,var(--bg) 100%)}
+a{color:var(--cyan);overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left))}
+header.nav{position:sticky;top:0;z-index:20;background:rgba(4,6,13,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.brand{font-family:"Inter",sans-serif;font-weight:600;letter-spacing:.14em;color:var(--fg);text-decoration:none;font-size:1.1rem}
+.brand span{color:var(--gold)}
+.nav-cta{font-size:.82rem;color:var(--fg);text-decoration:none;border:1px solid var(--line);padding:6px 14px;border-radius:999px;transition:border-color .3s,color .3s}
+.nav-cta:hover{border-color:var(--cyan);color:var(--cyan)}
+/* document */
+main.doc{max-width:820px;padding-block:64px 88px}
+.doc h1{font-weight:900;font-size:clamp(1.7rem,4.6vw,2.6rem);line-height:1.3;margin:0 0 26px;letter-spacing:.02em}
+.doc h1::before{content:"LockOnSonar";display:block;font-family:"Orbitron","Inter",sans-serif;letter-spacing:.24em;text-transform:uppercase;font-size:.72rem;font-weight:500;color:var(--cyan);margin-bottom:14px}
+.doc h2{font-weight:700;font-size:clamp(1.15rem,2.6vw,1.45rem);line-height:1.45;margin:52px 0 16px;padding-top:18px;border-top:1px solid var(--line);letter-spacing:.03em;scroll-margin-top:80px}
+.doc h2::before{content:"";display:inline-block;width:18px;height:1px;background:var(--gold);vertical-align:middle;margin-right:12px}
+.doc p,.doc li{color:#c7cbe0}
+.doc strong{color:var(--fg)}
+.doc ol,.doc ul{padding-left:1.4em}
+.doc li{margin:6px 0}
+.doc li::marker{color:var(--mute)}
+.note{color:var(--mute);font-size:.88rem}
+.lead{font-size:1.08rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 26px;margin:20px 0}
+.box p:first-child{margin-top:0}
+.warn{border-color:rgba(255,170,0,.45);background:linear-gradient(135deg,rgba(255,170,0,.08),rgba(255,170,0,.02))}
+.warn p{color:#e3dccb;margin:0}
+.warn strong{color:var(--gold)}
+.price{font-family:"Inter",sans-serif;font-weight:300;font-size:clamp(2.2rem,5vw,3rem);line-height:1.1;color:var(--gold);margin:.1em 0 .4em}
+table.info{width:100%;border-collapse:collapse;font-size:.95rem}
+table.info th,table.info td{border-bottom:1px solid var(--line);padding:12px 10px;text-align:left;vertical-align:top}
+table.info th{width:9em;color:var(--mute);font-weight:500}
+table.info td{color:#c7cbe0}
+.tbl{overflow-x:auto}
+form label{display:block;margin:14px 0 6px;color:#c7cbe0}
+form input[type=email]{width:100%;max-width:420px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.5);color:var(--fg);font-size:1rem;font-family:inherit}
+form input[type=email]:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px var(--cyan-dim)}
+.agree{display:flex;gap:10px;align-items:flex-start}
+.agree input{margin-top:.45em;width:20px;height:20px;flex:0 0 20px;accent-color:var(--cyan)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.btn{display:inline-flex;align-items:center;justify-content:center;margin-top:18px;padding:14px 28px;border-radius:999px;border:0;background:var(--cyan);color:#001018;font-weight:700;font-size:1rem;font-family:inherit;text-decoration:none;cursor:pointer;
+  box-shadow:0 0 0 1px rgba(0,210,255,.4),0 10px 40px -10px rgba(0,210,255,.6);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(0,210,255,.6),0 16px 50px -10px rgba(0,210,255,.75)}
+.btn.gold{background:var(--gold);color:#1a1000;box-shadow:0 10px 40px -12px rgba(255,170,0,.6)}
+footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--mute);font-size:.86rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+footer a{color:#b9bdd2;text-decoration:none}
+footer a:hover{color:var(--cyan)}
+@media (max-width:860px){main.doc{padding-block:44px 64px}}
+@media (max-width:520px){
+  table.info th,table.info td{display:block;width:auto;border-bottom:0;padding:4px 0}
+  table.info th{padding-top:14px;font-size:.85rem}
+  table.info tr{display:block;border-bottom:1px solid var(--line);padding-bottom:10px}
+}
+@media (max-width:420px){
+  .wrap{padding-inline:18px}
+  .box{padding:20px 18px}
+  .btn{width:100%;padding:13px 20px}
+  .nav-cta{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+kbd{font:600 .85em "Inter",monospace;background:#1a2236;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 7px}
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/">NOVE<span>∞</span></a>
+  <a class="nav-cta" href="index.html">車ソナーの紹介</a>
+</div></header>
+
+<main class="wrap doc">
+<h1>NOVE FX HUB 使い方マニュアル</h1>
+<p>NOVE FX HUB は、為替の値と分析を表示するだけの画面です。<strong>注文を出す機能はありません</strong>。売買の判断と責任は、ご自身にあります。</p>
+
+<h2>1. 入り方</h2>
+<ol>
+<li>お申込みのあとにメールで届く<strong>会員の鍵</strong>を、ログイン画面に入れて「入る」を押します。</li>
+<li>鍵はブラウザに30日間おぼえさせます。共有・貸し借りはできません（利用規約）。</li>
+<li>ログアウトは、会員の入口のアドレスの末尾を <code>/logout</code> にして開きます（例：<code>…/fxhub/logout</code>）。</li>
+</ol>
+
+<h2>2. 画面の見方</h2>
+<table class="info">
+<tr><th>左の列</th><td><strong>監視リスト</strong>（通貨ごとの値と前日比）・<strong>通貨の強さ</strong>（円・ドルなど、前日比の強弱）・<strong>色分け表</strong>。</td></tr>
+<tr><th>中央</th><td><strong>チャート</strong>。「1画面」と「4分割」を切り替えられます。上の帯で、通貨・時間足・期間（300本／1500本／5000本）を選びます。</td></tr>
+<tr><th>右の列</th><td>タブ：<strong>まとめ</strong>（今の状況・過去の成績）／<strong>地図</strong>（節目の価格帯）／<strong>計算機</strong>（数量・損切り幅）／<strong>ニュース</strong>／<strong>分析</strong>／<strong>分布</strong>（取引会社の顧客の注文・持ち高の分布）／<strong>差の推移</strong>（売値と買値の差）。</td></tr>
+<tr><th>いちばん下</th><td>ニュースの見出しの帯。</td></tr>
+<tr><th>上の帯</th><td>画面の型（チャート主役／情報ぎっしり／自由配置）、線を引くボタン、指標ボタン、数値の一覧、<strong>知らせ</strong>のボタンなど。「Mac風」で見た目を切り替えられます。</td></tr>
+</table>
+
+<h2>3. チャートの指標ボタン</h2>
+<table class="info">
+<tr><th>EMA</th><td>指数平滑移動平均線（直近を重く見た平均）。</td></tr>
+<tr><th>ボリンジャー</th><td>平均のまわりの値幅の帯。</td></tr>
+<tr><th>出来高</th><td>その足の取引の量。</td></tr>
+<tr><th>RSI／MACD</th><td>勢いの指標（下段に出ます）。</td></tr>
+<tr><th>分析線</th><td>一目均衡表（雲）・フィボナッチ・水平線・ピボットなど。</td></tr>
+<tr><th>分析段</th><td>ADX・ストキャスなどの分析を下段に出す。</td></tr>
+<tr><th>平滑線</th><td>値のゆれをならした線。</td></tr>
+<tr><th>▲▼売買</th><td>一目・EMA・RSI・MACD の4つが同じ向きにそろった足に印を付けます。<strong>印のあとに動く向きの当たる割合は、過去の実測で45〜53%で、印がない時とほぼ同じです。助言ではありません。</strong></td></tr>
+<tr><th>◆逆張り</th><td>行きすぎの目印（参考）。</td></tr>
+<tr><th>MTF</th><td>上の時間足の一目均衡表を重ね、各足の向きがそろっているかを表で出します。</td></tr>
+</table>
+<p class="note">どのボタンも、押すたびに出す・消すが切り替わります。ボタンに触れると、短い説明が出ます。</p>
+
+<h2>4. キーボードのショートカット</h2>
+<p>文字を入れる欄（検索欄など）にカーソルがある間は、ショートカットは働きません。Ctrl・Alt・Command を押している間も働きません。</p>
+<div class="tbl"><table class="info">
+<tr><th><kbd>1 〜 8</kbd></th><td>時間足を切り替える（1分・5分・15分・1時間・4時間・日足・週足・月足）</td></tr>
+<tr><th><kbd>↑ ／ ↓</kbd></th><td>監視リストの通貨を、前後に切り替える</td></tr>
+<tr><th><kbd>/</kbd></th><td>通貨の検索欄へ移る（通貨名を入れて Enter）</td></tr>
+<tr><th><kbd>F</kbd></th><td>全画面にする／戻す</td></tr>
+<tr><th><kbd>Shift</kbd>＋<kbd>1 ／ Shift</kbd>＋<kbd>2 ／ Shift</kbd>＋<kbd>3</kbd></th><td>画面の型を切り替える：チャート主役／情報ぎっしり／自由配置</td></tr>
+<tr><th><kbd>H</kbd></th><td>水平線を引く（チャートをクリックして位置を決める）</td></tr>
+<tr><th><kbd>T</kbd></th><td>斜めの線を引く（2か所をクリック）</td></tr>
+<tr><th><kbd>Delete</kbd></th><td>選んだ線を1本消す</td></tr>
+<tr><th><kbd>E ／ B ／ V ／ R ／ M</kbd></th><td>EMA ／ ボリンジャー ／ 出来高 ／ RSI ／ MACD を出す・消す</td></tr>
+<tr><th><kbd>A ／ D ／ S</kbd></th><td>分析線 ／ 分析段 ／ 平滑線 を出す・消す</td></tr>
+<tr><th><kbd>G ／ C ／ U</kbd></th><td>▲▼売買の印 ／ ◆逆張り ／ MTF（複数の時間足）を出す・消す</td></tr>
+<tr><th><kbd>K</kbd></th><td>右の列の「ニュース」を開く</td></tr>
+<tr><th><kbd>?</kbd></th><td>数値の一覧表を開く・閉じる</td></tr>
+<tr><th><kbd>N</kbd></th><td>知らせの一覧を開く・閉じる</td></tr>
+<tr><th><kbd>X</kbd></th><td>知らせの音・声を一時的に止める（消音）／戻す</td></tr>
+<tr><th><kbd>J</kbd></th><td>いちばん新しい知らせの通貨と時間足へ移る</td></tr>
+<tr><th><kbd>Esc</kbd></th><td>開いている表・メニュー・一覧を閉じる／描きかけの線をやめる／検索欄の入力を消す</td></tr>
+</table></div>
+
+<h2>5. 線を引く</h2>
+<ol>
+<li><kbd>H</kbd>（水平線）か <kbd>T</kbd>（斜めの線）を押すか、上の帯のボタンを押します。</li>
+<li>水平線はチャートを1回クリック、斜めの線は2か所をクリックします。</li>
+<li>線は通貨ごとにブラウザへ保存され、次に開いた時も残ります。消す時は線を選んで <kbd>Delete</kbd>。</li>
+<li>「初期化」で、設定と線を元に戻せます。</li>
+</ol>
+
+<h2>6. 知らせ</h2>
+<ul>
+<li>4つの指標がそろった時などに、「知らせ」の一覧へ1件ずつ足されます。<strong>画面が勝手に開くことはありません</strong>。上の帯の「知らせ」に未読の数が出ます。</li>
+<li>一覧は <kbd>N</kbd>（または「知らせ」ボタン）で開き、「閉じる」か <kbd>Esc</kbd> で閉じます。「一覧を消す」で中身を空にできます。</li>
+<li>音・声・PC通知は、一覧の上のボタンで入り切りします。うるさい時は <kbd>X</kbd> で消音。</li>
+</ul>
+
+<h2>7. 数量と損切りの計算機</h2>
+<p>「計算機」タブに、持ち金・許容する損の割合・入る値を入れると、数量の目安が出ます。損切りの幅は値幅（ATR）から目安を出します。<strong>目安であり、売買の指示ではありません</strong>。</p>
+
+<h2>8. 困った時</h2>
+<table class="info">
+<tr><th>赤い帯が出た</th><td>値の元との接続が切れています。自動でつなぎ直します。その間、表示中の値は最新ではありません。数分たっても直らない時は、ページを再読み込み（F5）してください。</td></tr>
+<tr><th>ログイン画面に戻る</th><td>利用期間が切れたか、解約された可能性があります。お支払いの状態をご確認ください。</td></tr>
+<tr><th>値が実際の取引画面と少し違う</th><td>表示は仲値（売値と買値の中間）です。重要な判断の前に、ご自身の取引画面でもお確かめください。</td></tr>
+<tr><th>画面が見づらい</th><td>PC の Chrome で、画面を広くしてお使いください。「情報ぎっしり」は広い画面向けです。</td></tr>
+<tr><th>その他</th><td><a href="mailto:mymikiyuuzi@pm.me">mymikiyuuzi@pm.me</a>（返信まで数日いただくことがあります）</td></tr>
+</table>
+<p class="note">最終更新：2026年12月22日</p>
+<p><a href="./">← NOVE FX HUB へ戻る</a></p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 <span style="letter-spacing:.12em">NOVE<span style="color:var(--gold)">∞</span></span>　／　お問い合わせ <a href="mailto:mymikiyuuzi@pm.me">mymikiyuuzi@pm.me</a></div>
+    <nav aria-label="規約">
+      <a href="tokushoho.html">特定商取引法に基づく表記</a>
+      <a href="terms.html">利用規約</a>
+      <a href="privacy.html">個人情報の扱い</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
