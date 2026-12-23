@@ -163,6 +163,21 @@ footer a:hover{color:var(--cyan)}
 }
 
 .fshot{display:block;width:100%;height:auto;margin-top:18px;border-radius:10px;border:1px solid var(--line)}
+.sub{margin:56px 0 14px;font-size:1.25rem;font-weight:700}
+.bigshot{margin:0}.bigshot figcaption{margin-top:12px;color:#b9bdd2;font-size:.9rem;line-height:1.9}.bigshot b{color:var(--gold)}
+.fx{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;margin:44px 0}
+.fx.rev .fxtxt{order:2}.fx.rev .fxpic{order:1}
+.fx .en{font-size:.7rem;color:var(--cyan);margin:0 0 8px}.fx h3{margin:0 0 12px;font-size:1.3rem}.fx p{color:#b9bdd2;font-size:.95rem;margin:0 0 10px}.fx .fshot{margin-top:0}
+.more{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.more li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:#b9bdd2;font-size:.92rem}.more b{color:#fff}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:0 0 10px}
+.faq summary{cursor:pointer;font-weight:700}.faq p{margin:10px 0 0;color:#b9bdd2;font-size:.94rem}
+@media(max-width:760px){.fx{grid-template-columns:1fr}.fx.rev .fxtxt,.fx.rev .fxpic{order:0}.more{grid-template-columns:1fr}}
+.lb{position:fixed;inset:0;background:rgba(2,3,10,.92);display:none;align-items:center;justify-content:center;z-index:99;cursor:zoom-out;padding:16px}
+.lb.on{display:flex}.lb img{max-width:96vw;max-height:94vh;border-radius:10px;border:1px solid var(--line)}
+.fshot,.shot{cursor:zoom-in}
+.tour{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin:8px 0 0;background:#05060f}
+.tourcap{color:#b9bdd2;font-size:.85rem;margin:8px 0 0}
 .shot{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(0,210,255,.35)}
 .draft{background:#3a2a00;color:#ffd27a;text-align:center;font-size:.82rem;padding:6px 12px;border-bottom:1px solid #6b4a00}
 .todo{background:rgba(255,170,0,.16);color:var(--gold);padding:0 6px;border-radius:4px;font-size:.8em;font-weight:700}
@@ -173,7 +188,7 @@ footer a:hover{color:var(--cyan)}
 <body>
 <header class="nav"><div class="wrap">
   <a class="brand" href="/">NOVE<span>∞</span></a>
-  <a class="nav-cta" href="moushikomi.html#trial">7日間 無料で試す</a>
+  <a class="nav-cta" href="en.html" hreflang="en" lang="en" style="margin-right:10px;background:transparent;border:1px solid var(--line);color:#c7cbe0">English</a><a class="nav-cta" href="moushikomi.html#trial">7日間 無料で試す</a>
 </div></header>
 <main>
 <section class="hero" aria-labelledby="hero-title">
@@ -209,16 +224,41 @@ footer a:hover{color:var(--cyan)}
 </div></section>
 <hr class="rule">
 <section aria-labelledby="h-title"><div class="wrap">
-  <div class="sec-head rv"><p class="en">How it works</p><h2 id="h-title">しくみ</h2><p class="desc">値は提携先の取引会社から受け取り、計算と描画はブラウザで行います。</p></div>
+  <div class="sec-head rv"><p class="en">How it works</p><h2 id="h-title">しくみ</h2><p class="desc">値は提携先の取引会社から受け取り、計算と描画はブラウザで行います。画面に出すだけで、注文は出しません。実際の画面で順に説明します。</p></div>
   <div class="flow rv">
-    <div class="step"><span class="en">01 — Receive</span><h3>値を受け取る</h3><p>取引会社の練習（デモ）口座の値を受け取り、足（ローソク足）に組み立てます。</p></div>
-    <div class="step"><span class="en">02 — Calculate</span><h3>指標を計算する</h3><p>計算は定番の計算ライブラリ（TA-Lib）と、25の指標で数値を照合しています（差は1e-9以内）。</p></div>
+    <div class="step"><span class="en">01 — Receive</span><h3>値を受け取る</h3><p>取引会社から値の流れを受け取り、足（ローソク足）に組み立てます。接続は全員で1本を共有し、値が遅れたら自動でつなぎ直します。</p></div>
+    <div class="step"><span class="en">02 — Calculate</span><h3>指標を計算する</h3><p>計算は定番の計算ライブラリ（TA-Lib）と、27の指標で数値を照合しています（最大の差は約3×10⁻¹¹）。</p></div>
     <div class="step"><span class="en">03 — Show</span><h3>表示する</h3><p>画面に出すだけです。注文の送信や、口座の操作は一切行いません。</p></div>
   </div>
   <div class="facts rv">
     <span class="chip"><b>使い方</b>　ブラウザで開くだけ（会員の鍵でログイン）</span>
+    <span class="chip"><b>通貨</b>　主要12通貨ペア</span>
+    <span class="chip"><b>時間足</b>　1分〜月足の8種類</span>
     <span class="chip"><b>注意</b>　表示の値は仲値で、実際の取引値とは異なる場合があります</span>
   </div>
+  <h3 class="sub rv">13秒で見る</h3>
+  <div class="rv"><video class="tour" controls muted loop playsinline preload="none" poster="shikumi_tour_poster.jpg" width="1280" height="640" aria-label="NOVE FX HUB の画面を、全体・チャート・一覧・節目の地図・計算機・まとめの順に見せる13秒の動画"><source src="shikumi_tour.mp4" type="video/mp4"></video>
+  <p class="tourcap">実際の画面の写真を順に切り替える動画です（音声なし）。写真は押すと拡大します。</p></div>
+  <h3 class="sub rv">画面の見方</h3>
+  <figure class="rv bigshot"><img class="fshot" src="shikumi_all.jpg" alt="NOVE FX HUB の全体画面。左に監視リストと通貨の強さ、中央に4分割のチャート、右に7つのタブ、上に設定の帯、下にニュースの帯" width="1568" height="782" loading="lazy">
+    <figcaption><b>①</b> 左：監視リスト（12通貨の値と前日比）と、通貨の強さ。　<b>②</b> 上：画面の型・線・指標・知らせのボタン。　<b>③</b> 中央：1画面／4分割のチャート。通貨・時間足・期間（300／1500／5000本）を選べます。　<b>④</b> 右：7つのタブ（まとめ・地図・計算機・ニュース・分析・分布・差の推移）。　<b>⑤</b> 下：ニュース見出しの帯。</figcaption></figure>
+  <h3 class="sub rv">機能ごとの説明</h3>
+  <div class="fx rv"><div class="fxtxt"><p class="en">01 — Chart</p><h3>チャートと指標、そして印</h3><p>1分から月足まで、通貨ペアと時間足を自由に選べます。上の指標ボタンで、EMA・ボリンジャー・出来高・RSI・MACD・分析線（一目均衡表・フィボナッチ・水平線・ピボットなど）・分析段（ADX・ストキャス・CCI）・平滑線を出し入れできます。</p><p><b>▲買い／▼売り</b>は、一目・EMA・RSI・MACD の4つが同じ向きにそろった足の目印です。左上の札に、どの指標が上向きかが出ます。◎は、上の2つの時間足でも向きがそろった印です。</p><p><b>◆逆買い／◆逆売り</b>は「行きすぎ」の目印です。14本あとの結果が出た印は●になり、濃い●は印の向きに動いた印、薄い●は逆に動いた印です。拡大すると結果のpipsも出ます。</p></div><div class="fxpic"><img class="fshot" src="shikumi_single.jpg" alt="1画面に拡大した4時間足のチャート。一目均衡表の雲、買いの印、逆買いの印と結果のpipsが重なっている" width="1096" height="672" loading="lazy"></div></div>
+  <div class="fx rv rev"><div class="fxtxt"><p class="en">02 — Overview</p><h3>全通貨×全時間足の一覧</h3><p>「一覧」ボタンで、12通貨×8つの時間足の「今の状態」を1枚の表にします。4つの指標がそろった足は ▲買い／▼売り と出て、そろっていない足は「様子見」です。上のタブで「チャートの形」「値幅」「過去のサイン」にも切り替えられ、マスを押すとその通貨のチャートに移ります。</p><p>下の注意書きのとおり、印のあとに動く向きの当たる割合は過去の実測で45〜53%です。印は「候補」で、確定ではありません。</p></div><div class="fxpic"><img class="fshot" src="shikumi_list.jpg" alt="12通貨と8つの時間足を並べた一覧表。それぞれの足の、買い・売り・様子見の状態が出ている" width="1568" height="782" loading="lazy"></div></div>
+  <div class="fx rv"><div class="fxtxt"><p class="en">03 — Level Map</p><h3>節目の地図</h3><p>水平線・ピボット・フィボナッチ・一目の雲の端・移動平均など、複数の根拠が重なる価格を、今の値の上下に一覧にします。重なりが多いほど色が濃くなります。「チャートに帯」で、チャートの上にも薄い帯で出せます。</p><p>過去の検証では、重なりの多い線は、でたらめに引いた線と差がありませんでした。目安として見てください。</p></div><div class="fxpic"><img class="fshot" src="shikumi_map.jpg" alt="右の「地図」タブ。今の値の上下にある節目の価格と、そこまでのpipsが並んでいる" width="628" height="696" loading="lazy"></div></div>
+  <div class="fx rv rev"><div class="fxtxt"><p class="en">04 — Calculator</p><h3>数量と損切りの計算機</h3><p>口座の残高、許せる損失（残高の何%か）、損切りの幅（pips）を入れると、取る数量と、損切りで失う額が出ます。損切りの幅は、チャートに引いた損切り線に合わせることもできます。スプレッドの費用、1晩のスワップ、連敗が続く確率の見通しも並びます。</p><p>計算機は数量を計算するだけで、注文は出しません。</p></div><div class="fxpic"><img class="fshot" src="shikumi_calc.jpg" alt="右の「計算機」タブ。口座残高、許せる損失、損切り幅を入れると、数量と損切りで失う額が出る" width="628" height="696" loading="lazy"></div></div>
+  <div class="fx rv"><div class="fxtxt"><p class="en">05 — Summary</p><h3>今の状況のまとめ</h3><p>「いくら失うか」「20回に1回はこれを超える損の大きさ」「過去の実績で1日後・1週間後・1か月後にどちらへ動いたか」「流れの向き（月ごと）」「値動きの荒さ」「壁と支え」「中央銀行の会合までの日数」「持つ費用」を、1つの画面にまとめます。</p><p>「どちらに動くか」の欄は、当たりが50〜51%で硬貨投げと同じだと、そのまま書いてあります。事実と過去の成績だけで、売買の合図は出しません。</p></div><div class="fxpic"><img class="fshot" src="shikumi_summary.jpg" alt="右の「まとめ」タブ。いくら失うか、どちらに動くかの過去の実績、流れの向き、値動きの荒さ、壁と支え、中央銀行の会合までの日数、持つ費用" width="628" height="696" loading="lazy"></div></div>
+  <div class="fx rv rev"><div class="fxtxt"><p class="en">06 — Analysis</p><h3>分析タブ</h3><p>一目・MACD・SAR・ADX・RSI・ストキャス・CCI・Williams%R・MFI・ATR・標準偏差・Hurst・OBV などの今の値を、向きと勢いに分けて表にします。それぞれの値は、定番の計算ライブラリと数値を照合しています。</p></div><div class="fxpic"><img class="fshot" src="shikumi_analysis.jpg" alt="右の「分析」タブ。一目・MACD・SAR・ADX・RSI・ストキャス・CCI・Williams%R・MFI・ATR・Hurst・OBVの今の値" width="628" height="696" loading="lazy"></div></div>
+  <div class="fx rv"><div class="fxtxt"><p class="en">07 — Distribution</p><h3>注文と持ち高の分布</h3><p>取引会社の顧客が、どの価格帯に注文や持ち高を置いているかを、売りと買いの横棒で出します。市場全体ではなく、<b>その取引会社の顧客だけの分布</b>です。ほかに「ニュース」タブ（見出しと日本語訳）と「差の推移」タブ（売値と買値の差）があります。</p></div><div class="fxpic"><img class="fshot" src="shikumi_dist.jpg" alt="右の「分布」タブ。価格帯ごとの、取引会社の顧客の売り注文と買い注文、持ち高の分布" width="628" height="696" loading="lazy"></div></div>
+  <h3 class="sub rv">そのほかの機能</h3>
+  <ul class="more rv">
+    <li><b>画面の型</b>　「チャート主役」「情報ぎっしり」「自由配置」と、見た目の「Mac風」を切り替えられます。</li>
+    <li><b>線を引く</b>　水平線・斜めの線を引き、1本ずつ消せます。選んだ枠の設定を、4つの枠すべてに写せます。</li>
+    <li><b>知らせ</b>　4つの指標がそろった時などを、知らせの一覧で伝えます。</li>
+    <li><b>MTF</b>　上の時間足の一目均衡表を重ね、各足の向きがそろっているかを表で出します。</li>
+    <li><b>通貨の強さ</b>　円・ドルなど、通貨ごとの前日比の強弱を棒で並べます。</li>
+    <li><b>キーボード</b>　1〜8で時間足、Gで売買の印、Hで水平線などの<a href="manual.html">ショートカット</a>があります。</li>
+  </ul>
 </div></section>
 <hr class="rule">
 <section aria-labelledby="p-title"><div class="wrap">
@@ -228,6 +268,7 @@ footer a:hover{color:var(--cyan)}
     <ul>
       <li>注文を出す機能はありません。</li>
       <li>▲▼の印は、4つの指標がそろった足の目印です。当たる割合は過去の実測で45〜53%で、印がない時とほぼ同じです。</li>
+      <li>◆逆張りは、費用（スプレッド1.5pips）を引くと、過去データでは日足（平均+13pips）と、絞った1時間足（平均+5.8pips）だけがプラスで、15分足・4時間足はマイナスでした。まだ確定ではありません。</li>
       <li>売買の助言ではなく、利益や損失の回避を約束しません。</li>
       <li>値は仲値で遅れることがあります。重要な判断の前に、ご自身の取引画面でも値を確かめてください。</li>
     </ul>
@@ -244,6 +285,19 @@ footer a:hover{color:var(--cyan)}
       <ul><li>税抜 18,000円＋消費税 1,800円</li><li>最低利用期間なし・解約はいつでも</li><li>お支払い済みの月は、その月の終わりまで使えます</li></ul>
       <a class="btn btn-gold" href="moushikomi.html#buy">申し込みへ</a></div>
   </div>
+</div></section>
+<hr class="rule">
+<section class="faq" aria-labelledby="q-title"><div class="wrap">
+  <div class="sec-head rv"><p class="en">FAQ</p><h2 id="q-title">よくある質問</h2></div>
+  <details class="rv"><summary>注文は出せますか？</summary><p>出せません。画面に出すだけで、注文の送信や口座の操作は一切行いません。</p></details>
+  <details class="rv"><summary>取引会社の口座は必要ですか？</summary><p>必要ありません。値は提携先の取引会社から受け取って表示します。</p></details>
+  <details class="rv"><summary>スマホで使えますか？</summary><p>横幅の広い画面（パソコン）向けの作りです。スマホでの表示は、十分に確認していません。</p></details>
+  <details class="rv"><summary>確認しているブラウザは？</summary><p>Chromeで確認しています。ほかのブラウザは確認していません。</p></details>
+  <details class="rv"><summary>値は遅れますか？</summary><p>値は仲値で、遅れることがあります。画面の上に「値の古さ」が出ます。重要な判断の前は、ご自身の取引画面でも確かめてください。</p></details>
+  <details class="rv"><summary>7日間の試用のあと、自動で課金されますか？</summary><p>されません。試用はカードの登録がいりません。続けるには、申し込みが必要です。</p></details>
+  <details class="rv"><summary>解約はいつでもできますか？</summary><p>できます。最低利用期間はなく、お支払い済みの月は、その月の終わりまで使えます。</p></details>
+  <details class="rv"><summary>鍵をなくしたら？</summary><p>お問い合わせ先のメールへご連絡ください。鍵を再発行します。</p></details>
+  <details class="rv"><summary>印に従えば儲かりますか？</summary><p>約束できません。▲▼の印の当たる割合は過去の実測で45〜53%で、印がない時とほぼ同じです。売買を決めるのは、あなたです。</p></details>
 </div></section>
 <section class="final" aria-labelledby="c-title"><div class="wrap rv">
   <p class="en" style="font-size:.7rem;color:var(--cyan);margin:0 0 14px">Try NOVE FX HUB</p>
@@ -273,6 +327,15 @@ footer a:hover{color:var(--cyan)}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
   els.forEach(function(e){io.observe(e)});
 })();
+</script>
+<div class="lb" id="lb" role="dialog" aria-label="拡大表示" aria-hidden="true"><img alt=""></div>
+<script>
+(function(){var lb=document.getElementById('lb'),im=lb.querySelector('img');
+function close(){lb.classList.remove('on');lb.setAttribute('aria-hidden','true')}
+document.addEventListener('click',function(e){var t=e.target;
+ if(t.matches&&t.matches('img.fshot,img.shot')){im.src=t.currentSrc||t.src;im.alt=t.alt;lb.classList.add('on');lb.setAttribute('aria-hidden','false')}
+ else if(lb.contains(t)){close()}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});})();
 </script>
 </body>
 </html>

@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOVE FX HUB — See the market in numbers | NOVE∞</title>
+<meta name="description" content="NOVE FX HUB is a display-only analysis screen: 4-split charts, signals, a level map, a position-size calculator, currency strength and more. 7-day free trial.">
+<meta name="theme-color" content="#04060d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;family=Orbitron:wght@500;700&amp;family=Inter:wght@300;400;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#04060d;--bg2:#070b17;--fg:#e9ecf5;--mute:#8d93ab;--line:rgba(140,160,210,.16);
+  --cyan:#00d2ff;--cyan-dim:rgba(0,210,255,.18);--gold:#ffaa00;--gold-soft:#e8c27a;--card:rgba(13,17,32,.72)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0;background:var(--bg);color:var(--fg)}
+body{font-family:"Zen Kaku Gothic New","Noto Sans JP","Hiragino Sans",system-ui,sans-serif;line-height:1.9;font-size:16px;overflow-x:hidden;
+  background:radial-gradient(1200px 600px at 50% -10%,rgba(0,90,140,.22),transparent 60%),linear-gradient(180deg,var(--bg) 0%,var(--bg2) 50%,var(--bg) 100%)}
+a{color:var(--cyan)}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left))}
+.en{font-family:"Orbitron","Inter",sans-serif;letter-spacing:.24em;text-transform:uppercase}
+
+/* header */
+header.nav{position:sticky;top:0;z-index:20;background:rgba(4,6,13,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.brand{font-family:"Inter",sans-serif;font-weight:600;letter-spacing:.14em;color:var(--fg);text-decoration:none;font-size:1.1rem}
+.brand span{color:var(--gold)}
+.nav-cta{font-size:.82rem;color:var(--fg);text-decoration:none;border:1px solid var(--line);padding:6px 14px;border-radius:999px;transition:border-color .3s,color .3s}
+.nav-cta:hover{border-color:var(--cyan);color:var(--cyan)}
+
+/* hero */
+.hero{position:relative;padding:72px 0 40px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.kicker{font-size:.72rem;color:var(--cyan);margin:0 0 18px}
+.kicker::before{content:"";display:inline-block;width:28px;height:1px;background:var(--cyan);vertical-align:middle;margin-right:12px}
+h1{font-weight:900;font-size:clamp(2.3rem,6.4vw,4.4rem);line-height:1.18;margin:0 0 22px;letter-spacing:.02em}
+h1 .accent{background:linear-gradient(90deg,var(--fg),var(--gold-soft));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:#c7cbe0;font-size:1.04rem;max-width:34em;margin:0 0 30px}
+.btns{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:999px;font-weight:700;text-decoration:none;font-size:1rem;transition:transform .25s,box-shadow .25s,background .25s}
+.btn-primary{background:var(--cyan);color:#001018;box-shadow:0 0 0 1px rgba(0,210,255,.4),0 10px 40px -10px rgba(0,210,255,.6)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(0,210,255,.6),0 16px 50px -10px rgba(0,210,255,.75)}
+.btn-ghost{color:var(--fg);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.sub-note{font-size:.8rem;color:var(--mute);margin-top:14px}
+
+/* HUD */
+.hud{position:relative;width:100%;max-width:480px;margin-inline:auto;aspect-ratio:1/1}
+.hud svg{width:100%;height:100%;display:block;overflow:visible}
+.spin{transform-origin:240px 240px;animation:spin 48s linear infinite}
+.spin-r{transform-origin:240px 240px;animation:spin 72s linear infinite reverse}
+.lock{animation:lockin 5.5s ease-in-out infinite;transform-origin:300px 212px}
+.sweep{transform-origin:240px 240px;animation:spin 7s linear infinite}
+.blink{animation:blink 2.4s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes lockin{0%,12%{transform:scale(1.5);opacity:0}28%{transform:scale(1);opacity:1}80%{opacity:1}100%{transform:scale(1);opacity:0}}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+
+/* sections */
+section{padding:88px 0;position:relative}
+.sec-head{margin-bottom:44px}
+.sec-head .en{font-size:.7rem;color:var(--gold);margin:0 0 10px}
+h2{font-weight:700;font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.35;margin:0;letter-spacing:.03em}
+.sec-head p.desc{color:var(--mute);margin:14px 0 0;max-width:40em}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);border:0;margin:0}
+
+/* notice */
+.notice{margin-top:24px;border:1px solid rgba(255,170,0,.45);background:linear-gradient(135deg,rgba(255,170,0,.08),rgba(255,170,0,.02));border-radius:16px;padding:22px 24px;display:flex;gap:18px;align-items:flex-start}
+.notice svg{flex:0 0 34px;margin-top:4px}
+.notice strong{color:var(--gold);font-size:1.05rem;display:block;margin-bottom:4px}
+.notice p{margin:0;color:#e3dccb}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 28px;position:relative;overflow:hidden;transition:border-color .35s,transform .35s}
+.card::after{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:0;transition:opacity .35s}
+.card:hover{border-color:rgba(0,210,255,.35);transform:translateY(-3px)}
+.card:hover::after{opacity:1}
+.card .num{position:absolute;top:22px;right:24px;font-size:.7rem;color:var(--mute)}
+.card svg{width:44px;height:44px;margin-bottom:18px}
+.card h3{margin:0 0 8px;font-size:1.15rem;font-weight:700}
+.card p{margin:0;color:#b9bdd2;font-size:.95rem}
+
+/* how */
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.step{padding:32px 28px;background:rgba(9,13,26,.6);position:relative}
+.step + .step{border-left:1px solid var(--line)}
+.step .en{font-size:.68rem;color:var(--cyan)}
+.step h3{margin:10px 0 8px;font-size:1.1rem}
+.step p{margin:0;color:#b9bdd2;font-size:.94rem}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{font-size:.82rem;border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:#c7cbe0}
+.chip b{color:var(--cyan);font-weight:600}
+
+/* promise */
+.promise{border:1px solid rgba(255,170,0,.4);border-radius:22px;padding:44px 40px;background:radial-gradient(600px 240px at 0% 0%,rgba(255,170,0,.08),transparent 70%),rgba(10,10,18,.7)}
+.promise .big{font-size:clamp(1.25rem,2.8vw,1.7rem);font-weight:700;line-height:1.6;margin:0 0 22px}
+.promise .big em{font-style:normal;color:var(--gold)}
+.promise ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.promise li{padding-left:28px;position:relative;color:#ddd6c4}
+.promise li::before{content:"";position:absolute;left:0;top:.75em;width:14px;height:1px;background:var(--gold)}
+
+/* price */
+.price-box{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.plan{padding:40px 36px;background:rgba(9,13,26,.6)}
+.plan + .plan{border-left:1px solid var(--line)}
+.plan .en{font-size:.68rem;color:var(--mute)}
+.plan .amount{font-family:"Inter",sans-serif;font-weight:300;font-size:clamp(2.6rem,6vw,3.6rem);line-height:1.1;margin:12px 0 4px;letter-spacing:-.01em}
+.plan .amount small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:1rem;color:var(--mute);margin-left:6px}
+.plan.trial .amount{color:var(--cyan)}
+.plan.month .amount{color:var(--gold)}
+.plan ul{padding:0;margin:20px 0 0;list-style:none;display:grid;gap:8px;color:#c7cbe0;font-size:.94rem}
+.plan li::before{content:"— ";color:var(--mute)}
+.plan .btn{margin-top:26px}
+.btn-gold{background:var(--gold);color:#1a1000;box-shadow:0 10px 40px -12px rgba(255,170,0,.6)}
+.btn-gold:hover{transform:translateY(-2px)}
+
+/* final */
+.final{text-align:center;padding:110px 0 100px}
+.final h2{font-size:clamp(1.8rem,4.6vw,3rem)}
+.final p{color:var(--mute);margin:16px auto 34px;max-width:32em}
+.final .btns{justify-content:center}
+
+footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--mute);font-size:.86rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+footer a{color:#b9bdd2;text-decoration:none}
+footer a:hover{color:var(--cyan)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
+.rv.on{opacity:1;transform:none}
+
+@media (max-width:860px){
+  .hero{padding-top:48px}
+  .hero-grid{grid-template-columns:1fr;gap:28px}
+  .hud{max-width:360px;order:-1}
+  .cards{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr}
+  .step + .step{border-left:0;border-top:1px solid var(--line)}
+  .price-box{grid-template-columns:1fr}
+  .plan + .plan{border-left:0;border-top:1px solid var(--line)}
+  section{padding:64px 0}
+  .promise{padding:30px 22px}
+  .plan{padding:30px 22px}
+}
+@media (max-width:420px){
+  .wrap{padding-inline:18px}
+  .btn{padding:13px 22px;width:100%;justify-content:center}
+  .notice{flex-direction:column;gap:10px;padding:18px}
+  .card{padding:24px 20px}
+  .nav-cta{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .spin,.spin-r,.lock,.sweep,.blink{animation:none}
+  .lock{opacity:1}
+  .rv{opacity:1;transform:none;transition:none}
+  .btn,.card{transition:none}
+}
+
+.fshot{display:block;width:100%;height:auto;margin-top:18px;border-radius:10px;border:1px solid var(--line)}
+.sub{margin:56px 0 14px;font-size:1.25rem;font-weight:700}
+.bigshot{margin:0}.bigshot figcaption{margin-top:12px;color:#b9bdd2;font-size:.9rem;line-height:1.9}.bigshot b{color:var(--gold)}
+.fx{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;margin:44px 0}
+.fx.rev .fxtxt{order:2}.fx.rev .fxpic{order:1}
+.fx .en{font-size:.7rem;color:var(--cyan);margin:0 0 8px}.fx h3{margin:0 0 12px;font-size:1.3rem}.fx p{color:#b9bdd2;font-size:.95rem;margin:0 0 10px}.fx .fshot{margin-top:0}
+.more{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.more li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:#b9bdd2;font-size:.92rem}.more b{color:#fff}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:0 0 10px}
+.faq summary{cursor:pointer;font-weight:700}.faq p{margin:10px 0 0;color:#b9bdd2;font-size:.94rem}
+@media(max-width:760px){.fx{grid-template-columns:1fr}.fx.rev .fxtxt,.fx.rev .fxpic{order:0}.more{grid-template-columns:1fr}}
+.lb{position:fixed;inset:0;background:rgba(2,3,10,.92);display:none;align-items:center;justify-content:center;z-index:99;cursor:zoom-out;padding:16px}
+.lb.on{display:flex}.lb img{max-width:96vw;max-height:94vh;border-radius:10px;border:1px solid var(--line)}
+.fshot,.shot{cursor:zoom-in}
+.tour{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin:8px 0 0;background:#05060f}
+.tourcap{color:#b9bdd2;font-size:.85rem;margin:8px 0 0}
+.shot{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(0,210,255,.35)}
+.draft{background:#3a2a00;color:#ffd27a;text-align:center;font-size:.82rem;padding:6px 12px;border-bottom:1px solid #6b4a00}
+.todo{background:rgba(255,170,0,.16);color:var(--gold);padding:0 6px;border-radius:4px;font-size:.8em;font-weight:700}
+.hero-grid .shotbox{align-self:center}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/">NOVE<span>∞</span></a>
+  <span><a class="nav-cta" href="index.html" hreflang="ja" lang="ja" style="margin-right:10px;background:transparent;border:1px solid var(--line);color:#c7cbe0">日本語</a><a class="nav-cta" href="moushikomi.html#trial">7-day free trial</a></span>
+</div></header>
+<main>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker en">NOVE FX HUB</p>
+      <h1 id="hero-title">See the market,<br><span class="accent">in numbers.</span></h1>
+      <p class="lead">NOVE FX HUB is a display-only analysis screen that lets you take in currency moves through a 4-split chart view. Ichimoku, moving averages, RSI and MACD sit side by side, together with a level map, a position-size and stop-loss calculator, currency strength and a news ticker, all on one screen.</p>
+      <div class="btns"><a class="btn btn-primary" href="moushikomi.html#trial">7-day free trial</a><a class="btn btn-ghost" href="#features">Features</a></div>
+      <p class="sub-note">No card needed · one trial per email address</p>
+    </div>
+    <div class="shotbox"><img class="shot" src="hud.jpg" alt="NOVE FX HUB screen: a 4-split chart with a level map on the right" width="1568" height="706"></div>
+  </div>
+  <div class="wrap"><div class="notice rv" role="note"><div><strong>It cannot place orders. The decision is yours.</strong>
+    <p>This screen only shows prices and analysis; it has no order function. Signals and numbers are not investment advice and do not guarantee any profit. Investment decisions and responsibility rest with you.</p></div></div></div>
+</section>
+<hr class="rule">
+<section id="features" aria-labelledby="f-title"><div class="wrap">
+  <div class="sec-head rv"><p class="en">Features</p><h2 id="f-title">What it does</h2></div>
+  <div class="cards">
+    <article class="card rv"><span class="num en">01</span><h3>Time frames side by side in 4 charts</h3><p>From 1 minute to monthly, pick the pair and time frame for each of four panes. Switch Ichimoku (cloud), moving averages, RSI, MACD and Bollinger Bands per pane.</p></article>
+    <article class="card rv"><span class="num en">02</span><h3>▲▼ marks when four indicators agree</h3><p>A mark appears on a bar when Ichimoku, EMA, RSI and MACD all point the same way. But in past measurements the direction after a mark was right only 45–53% of the time, about the same as without a mark.</p></article>
+    <article class="card rv"><span class="num en">03</span><h3>Level map and size / stop calculator</h3><p>Overlapping price zones are listed on a map. Enter your balance and the loss you accept, and it works out the size; ATR gives a rough stop distance.</p></article>
+    <article class="card rv"><span class="num en">04</span><h3>Currency strength, news ticker, alerts</h3><p>Currency strength is lined up, headlines run along the bottom, and an alert list tells you when, for example, four indicators agree.</p></article>
+  </div>
+</div></section>
+<hr class="rule">
+<section aria-labelledby="h-title"><div class="wrap">
+  <div class="sec-head rv"><p class="en">How it works</p><h2 id="h-title">How it works</h2><p class="desc">Prices come from a partner broker; calculation and drawing happen in your browser. It only displays: it never places orders.</p></div>
+  <div class="flow rv">
+    <div class="step"><span class="en">01 — Receive</span><h3>Receive prices</h3><p>It receives a price stream from the broker and builds candles. One connection is shared by everyone, and it reconnects by itself if prices fall behind.</p></div>
+    <div class="step"><span class="en">02 — Calculate</span><h3>Calculate indicators</h3><p>Calculations are checked against the standard TA-Lib library on 27 indicators (largest difference about 3×10⁻¹¹).</p></div>
+    <div class="step"><span class="en">03 — Show</span><h3>Display</h3><p>It only draws the screen. It never sends an order or touches an account.</p></div>
+  </div>
+  <div class="facts rv"><span class="chip"><b>Use</b>　Open in a browser (log in with your member key)</span><span class="chip"><b>Pairs</b>　12 major pairs</span><span class="chip"><b>Time frames</b>　8, from 1 minute to monthly</span><span class="chip"><b>Note</b>　Prices shown are mid prices and may differ from real trading prices</span></div>
+  <h3 class="sub rv">Watch it in 13 seconds</h3>
+  <div class="rv"><video class="tour" controls muted loop playsinline preload="none" poster="shikumi_tour_poster.jpg" width="1280" height="640" aria-label="A 13-second tour: full screen, chart, overview table, level map, calculator, summary"><source src="shikumi_tour.mp4" type="video/mp4"></video><p class="tourcap">A slideshow of real screen captures (no sound). Captions are in Japanese. Click an image to enlarge it.</p></div>
+  <h3 class="sub rv">Reading the screen</h3>
+  <figure class="rv bigshot"><img class="fshot" src="shikumi_all.jpg" alt="The full NOVE FX HUB screen" width="1568" height="782" loading="lazy">
+    <figcaption><b>①</b> Left: watch list (12 pairs with daily change) and currency strength.　<b>②</b> Top: buttons for layout, lines, indicators and alerts.　<b>③</b> Center: single or 4-split charts; choose pair, time frame and length (300 / 1500 / 5000 bars).　<b>④</b> Right: 7 tabs (Summary, Map, Calculator, News, Analysis, Distribution, Spread).　<b>⑤</b> Bottom: news headline ticker.</figcaption></figure>
+  <h3 class="sub rv">Feature by feature</h3>
+  <div class="fx rv"><div class="fxtxt"><p class="en">01 — Chart</p><h3>Charts, indicators and marks</h3><p>Pick any pair and time frame from 1 minute to monthly. The buttons at the top toggle EMA, Bollinger Bands, volume, RSI, MACD, analysis lines (Ichimoku, Fibonacci, horizontal lines, pivots), an analysis pane (ADX, Stochastics, CCI) and a smoothed line.</p><p><b>▲ Buy / ▼ Sell</b> mark a bar where Ichimoku, EMA, RSI and MACD all agree. The card at the top left shows which indicators point up. ◎ means the two higher time frames agree as well.</p><p><b>◆ Counter-trend</b> marks an over-extension. After 14 bars the result is shown: a solid ● moved the way the mark said, a faint ● moved against it. Zoom in to see the result in pips.</p></div><div class="fxpic"><img class="fshot" src="shikumi_single.jpg" alt="A single 4-hour chart with Ichimoku cloud, buy marks and counter-trend marks with results" width="1096" height="672" loading="lazy"></div></div>
+  <div class="fx rv rev"><div class="fxtxt"><p class="en">02 — Overview</p><h3>All pairs × all time frames</h3><p>The "List" button turns the current state of 12 pairs × 8 time frames into one table. Where four indicators agree you see ▲ Buy or ▼ Sell; otherwise "wait". Tabs switch to chart shapes, ranges and past signals, and clicking a cell opens that chart.</p><p>As the note under the table says, the direction after a mark was right 45–53% of the time in past data. A mark is a candidate, not a confirmation.</p></div><div class="fxpic"><img class="fshot" src="shikumi_list.jpg" alt="A table of 12 pairs by 8 time frames showing buy, sell or wait" width="1568" height="782" loading="lazy"></div></div>
+  <div class="fx rv"><div class="fxtxt"><p class="en">03 — Level Map</p><h3>Level map</h3><p>Horizontal lines, pivots, Fibonacci, cloud edges and moving averages that overlap are listed above and below the current price; the more they overlap, the darker the colour. A button also draws them as faint bands on the chart.</p><p>In past checks, heavily overlapped levels did not differ from randomly drawn lines. Treat them as a guide.</p></div><div class="fxpic"><img class="fshot" src="shikumi_map.jpg" alt="The Map tab: price levels above and below the current price with distances in pips" width="628" height="696" loading="lazy"></div></div>
+  <div class="fx rv rev"><div class="fxtxt"><p class="en">04 — Calculator</p><h3>Position size and stop calculator</h3><p>Enter your balance, the loss you accept (% of balance) and the stop width in pips, and it gives the size and the amount lost at the stop. The stop can follow the stop line drawn on the chart. Spread cost, one night of swap and the odds of losing streaks are shown too.</p><p>The calculator only computes a size; it places no order.</p></div><div class="fxpic"><img class="fshot" src="shikumi_calc.jpg" alt="The Calculator tab: balance, accepted loss and stop width give size and loss" width="628" height="696" loading="lazy"></div></div>
+  <div class="fx rv"><div class="fxtxt"><p class="en">05 — Summary</p><h3>Situation summary</h3><p>One panel gathers the amount at risk, how large a loss is exceeded once in 20 times, which way price moved 1 day / 1 week / 1 month later in the past, the monthly trend, volatility, walls and supports, days to central bank meetings and holding costs.</p><p>The "which way" box says plainly that hits are 50–51%, the same as a coin toss. It shows facts and past results only, never a trade signal.</p></div><div class="fxpic"><img class="fshot" src="shikumi_summary.jpg" alt="The Summary tab: amount at risk, past odds, trend, volatility, walls and supports, central bank dates, holding cost" width="628" height="696" loading="lazy"></div></div>
+  <div class="fx rv rev"><div class="fxtxt"><p class="en">06 — Analysis</p><h3>Analysis tab</h3><p>Ichimoku, MACD, SAR, ADX, RSI, Stochastics, CCI, Williams %R, MFI, ATR, standard deviation, Hurst and OBV, split into direction and momentum. Each value is checked against a standard calculation library.</p></div><div class="fxpic"><img class="fshot" src="shikumi_analysis.jpg" alt="The Analysis tab: current values of Ichimoku, MACD, SAR, ADX, RSI, Stochastics, CCI and more" width="628" height="696" loading="lazy"></div></div>
+  <div class="fx rv"><div class="fxtxt"><p class="en">07 — Distribution</p><h3>Orders and positions</h3><p>Horizontal bars show where the broker's clients place orders and hold positions, sells against buys. This is <b>only that broker's clients, not the whole market</b>. There are also a News tab (headlines with Japanese translation) and a Spread tab (bid–ask gap over time).</p></div><div class="fxpic"><img class="fshot" src="shikumi_dist.jpg" alt="The Distribution tab: sell and buy orders and positions by price band" width="628" height="696" loading="lazy"></div></div>
+  <h3 class="sub rv">And more</h3>
+  <ul class="more rv">
+    <li><b>Layouts</b>　Chart-first, Dense or Free layout, plus a "Mac-style" look.</li>
+    <li><b>Drawing</b>　Horizontal and slanted lines, deleted one at a time. Copy one pane's settings to all four.</li>
+    <li><b>Alerts</b>　A list tells you when, for example, four indicators agree.</li>
+    <li><b>MTF</b>　Overlays the Ichimoku of higher time frames and shows in a table whether they agree.</li>
+    <li><b>Currency strength</b>　Daily strength of JPY, USD and others as bars.</li>
+    <li><b>Keyboard</b>　1–8 for time frames, G for marks, H for horizontal lines and more (see the <a href="manual.html">manual, in Japanese</a>).</li>
+  </ul>
+</div></section>
+<hr class="rule">
+<section aria-labelledby="p-title"><div class="wrap">
+  <div class="sec-head rv"><p class="en">Our Promise</p><h2 id="p-title">Our promise of honesty</h2></div>
+  <div class="promise rv"><p class="big">NOVE FX HUB is a tool to <em>help your analysis</em>.<br>You decide what to trade.</p>
+    <ul>
+      <li>There is no order function.</li>
+      <li>▲▼ marks flag bars where four indicators agree. In past measurements the direction afterwards was right 45–53% of the time, about the same as without a mark.</li>
+      <li>◆ counter-trend: after costs (1.5 pips spread), in past data only the daily chart (average +13 pips) and a filtered 1-hour chart (average +5.8 pips) were positive; 15-minute and 4-hour were negative. This is not yet conclusive.</li>
+      <li>It is not investment advice and does not promise profit or protection from loss.</li>
+      <li>Prices are mid prices and can lag. Check them on your own trading screen before any important decision.</li>
+    </ul></div>
+</div></section>
+<hr class="rule">
+<section id="price" aria-labelledby="pr-title"><div class="wrap">
+  <div class="sec-head rv"><p class="en">Pricing</p><h2 id="pr-title">Pricing</h2></div>
+  <div class="price-box rv">
+    <div class="plan trial"><span class="en">Free Trial</span><p class="amount">7<small> days free</small></p>
+      <ul><li>No card registration</li><li>Once per email address</li><li>We email you a trial key</li></ul>
+      <a class="btn btn-primary" href="moushikomi.html#trial">Start free trial</a></div>
+    <div class="plan month"><span class="en">Monthly</span><p class="amount">¥19,800<small> / month (tax incl.)</small></p>
+      <ul><li>¥18,000 + ¥1,800 consumption tax</li><li>No minimum term; cancel any time</li><li>A paid month stays usable until its end</li></ul>
+      <a class="btn btn-gold" href="moushikomi.html#buy">Subscribe</a></div>
+  </div>
+  <p class="tourcap">The sign-up form, terms, privacy policy and legal notice are in Japanese only.</p>
+</div></section>
+<hr class="rule">
+<section class="faq" aria-labelledby="q-title"><div class="wrap">
+  <div class="sec-head rv"><p class="en">FAQ</p><h2 id="q-title">FAQ</h2></div>
+  <details class="rv"><summary>Can it place orders?</summary><p>No. It only displays; it never sends an order or operates an account.</p></details>
+  <details class="rv"><summary>Do I need a broker account?</summary><p>No. Prices are received from a partner broker and displayed.</p></details>
+  <details class="rv"><summary>Does it work on a phone?</summary><p>It is built for wide screens (PCs). Display on phones has not been checked thoroughly.</p></details>
+  <details class="rv"><summary>Which browser is checked?</summary><p>Chrome. Other browsers have not been checked.</p></details>
+  <details class="rv"><summary>Are prices delayed?</summary><p>Prices are mid prices and can lag. The screen shows how old the price is. Check your own trading screen before important decisions.</p></details>
+  <details class="rv"><summary>Am I charged automatically after the 7-day trial?</summary><p>No. The trial needs no card. To continue you must subscribe.</p></details>
+  <details class="rv"><summary>Can I cancel any time?</summary><p>Yes. There is no minimum term, and a paid month stays usable until its end.</p></details>
+  <details class="rv"><summary>What if I lose my key?</summary><p>Email us at the address below and we will reissue it.</p></details>
+  <details class="rv"><summary>Will I make money if I follow the marks?</summary><p>We cannot promise that. In past measurements ▲▼ marks were right 45–53% of the time, about the same as without a mark. You decide what to trade.</p></details>
+</div></section>
+<section class="final" aria-labelledby="c-title"><div class="wrap rv">
+  <p class="en" style="font-size:.7rem;color:var(--cyan);margin:0 0 14px">Try NOVE FX HUB</p>
+  <h2 id="c-title">Try it for 7 days,<br>with your own eyes.</h2>
+  <p>Check how readable and easy to use it is during the trial.</p>
+  <div class="btns"><a class="btn btn-primary" href="moushikomi.html#trial">Start 7-day free trial</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <div>© 2026 <span style="letter-spacing:.12em">NOVE<span style="color:var(--gold)">∞</span></span>　／　Contact <a href="mailto:mymikiyuuzi@pm.me">mymikiyuuzi@pm.me</a></div>
+  <nav aria-label="Legal"><a href="manual.html">Manual (Japanese)</a><a href="tokushoho.html">Legal notice (Japanese)</a><a href="terms.html">Terms (Japanese)</a><a href="privacy.html">Privacy (Japanese)</a></nav>
+</div></footer>
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    els.forEach(function(e){e.classList.add('on')});return;
+  }
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+<div class="lb" id="lb" role="dialog" aria-label="Enlarged view" aria-hidden="true"><img alt=""></div>
+<script>
+(function(){var lb=document.getElementById('lb'),im=lb.querySelector('img');
+function close(){lb.classList.remove('on');lb.setAttribute('aria-hidden','true')}
+document.addEventListener('click',function(e){var t=e.target;
+ if(t.matches&&t.matches('img.fshot,img.shot')){im.src=t.currentSrc||t.src;im.alt=t.alt;lb.classList.add('on');lb.setAttribute('aria-hidden','false')}
+ else if(lb.contains(t)){close()}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});})();
+</script>
+</body>
+</html>
