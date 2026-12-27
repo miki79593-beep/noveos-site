@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>送信ありがとうございました | NOVE∞</title>
+<link rel="stylesheet" href="../style.css">
+<style></style>
+<style>
+/* novejapa.com トップと同じ見た目に上書き (2026-12-27) */
+main h2{font-size:1.5rem;margin:48px 0 20px}
+.khero{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0}
+.khero h1{letter-spacing:.14em}
+.kc,.kn,.kp,.kw,.ks,.kprice,.kflow li,.kform{border-radius:10px}
+.kc h3,.kp h3,.kw h3,.ks h3{color:var(--cyan)}
+.kp,.ks{background:var(--card);border-color:var(--line)}
+.kc:hover,.kp:hover,.ks:hover{transform:none}
+.kbtn{background:none;color:var(--gold)}.kbtn:hover{background:var(--gold);color:#000}
+.kbadge,.opts label{border-radius:8px}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/">NOVE<span>∞</span></a>
+  <button class="menu-btn" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+</div>
+<nav id="menu" hidden><a href="/kurumasona/">車ソナー</a><a href="/nove-fx-hub/">NOVE FX HUB</a><a href="/kaiseki/">解析（準備中）</a><a href="/#contact">お問い合わせ</a></nav>
+</header>
+<script>
+(function(){
+  var btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
+  function set(open){ menu.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  btn.addEventListener('click', function(){ set(menu.hidden); });
+  menu.addEventListener('click', function(e){ if (e.target.tagName === 'A') set(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') set(false); });
+})();
+</script>
+<main class="wrap doc">
+<h1>ご依頼ありがとうございます</h1>
+<p>内容を確認のうえ、ご記入のメールアドレス宛てにご連絡します。メールソフトで送信が済んでいない場合は、送信を完了してください。</p>
+<p>データは、お見積もり後に安全な方法でお受け取りします。それまでお送りいただく必要はありません。</p>
+<p><a href="/kaiseki/">← 解析のページへ戻る</a>　<a href="/">トップへ</a></p>
+</main>
+<footer><div class="wrap"><a href="/tokushoho.html">特定商取引法に基づく表記</a><a href="/terms.html">利用規約</a><a href="/privacy.html">プライバシーポリシー</a><p>© 2026 NOVE∞</p></div></footer>
+</body>
+</html>

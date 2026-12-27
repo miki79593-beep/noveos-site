@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>お仕事・お困りごと別の見本 | NOVE∞</title>
+<meta name="description" content="架空の案件による解析報告書の見本。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.wm{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:0}
+.wm span{transform:rotate(-24deg);font-size:clamp(2.2rem,9vw,6rem);font-weight:900;letter-spacing:.1em;color:var(--fg);opacity:.045;white-space:nowrap}
+main{position:relative;z-index:1}
+.top{padding:36px 0 8px}.top h1{margin:0;font-size:clamp(1.6rem,5vw,2.3rem)}
+.fic{display:inline-block;margin:10px 0 0;padding:6px 14px;border-radius:10px;background:rgba(255,170,0,.12);border:1px solid var(--gold);color:var(--gold);font-weight:700;font-size:.9rem}
+.tabs{position:sticky;top:58px;z-index:5;display:flex;gap:8px;padding:10px 0;background:var(--bg);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;text-decoration:none;color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-weight:600;font-size:.9rem;background:var(--card)}
+.tabs a:hover{border-color:var(--cyan)}
+.rep{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:28px 0;overflow:hidden;scroll-margin-top:120px}
+.cov{padding:24px 24px 18px;border-bottom:1px solid var(--line);background:linear-gradient(160deg,rgba(0,210,255,.12),transparent 60%)}
+.cov .no{font-size:.8rem;color:var(--mute)}
+.cov h2{margin:6px 0 4px;font-size:1.35rem}.cov h2::before{display:none}
+.cov .tag{display:inline-block;font-size:.75rem;font-weight:800;color:#000;background:var(--gold);border-radius:6px;padding:1px 8px;margin-right:8px;vertical-align:2px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;margin:14px 0 0;font-size:.85rem}
+.meta div{color:var(--mute)}.meta b{display:block;color:var(--fg);font-weight:600}
+.bd{padding:6px 24px 24px}
+.bd h3{font-size:1.02rem;margin:24px 0 10px;padding-left:10px;border-left:3px solid var(--cyan)}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.sum div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sum small{display:block;color:var(--mute);font-size:.78rem}.sum b{font-size:1.15rem}
+.ok{color:#2fbf7a}.ng{color:#e0405e}.un{color:var(--gold)}
+.tw{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;font-size:.88rem;min-width:420px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t th{color:var(--mute);font-weight:600;font-size:.8rem}
+table.t td.tm{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--cyan)}
+figure{margin:0;border:1px solid var(--line);border-radius:12px;padding:12px}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.8rem;color:var(--mute);margin-top:6px}
+svg text{fill:var(--mute);font-size:11px;font-family:inherit}
+.cant{background:rgba(224,64,94,.08);border:1px solid rgba(224,64,94,.35);border-radius:12px;padding:6px 16px}
+.cant li{margin:6px 0}
+.fp{font-family:ui-monospace,monospace;font-size:.78rem;word-break:break-all;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.fp span{color:var(--mute)}
+.proc{font-size:.8rem;color:var(--mute);margin-top:14px}
+.end{text-align:center;margin:36px 0 56px}
+@media (max-width:480px){.cov,.bd{padding-inline:14px}.tabs{top:54px}}
+@media print{.tabs,header.nav,footer{display:none}.rep{break-inside:avoid-page}}
+.kick{margin:0;color:var(--cyan);font-weight:700;letter-spacing:.08em}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0}
+.why div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.why b{display:block;margin-bottom:4px}.why span{color:var(--mute);font-size:.88rem;line-height:1.6}
+.law{font-size:.85rem;color:var(--mute);border-left:3px solid var(--cyan);padding:6px 12px;background:rgba(0,210,255,.06);border-radius:0 10px 10px 0}
+.paper{background:#fbfaf6;color:#1a1a1a;border-radius:6px;padding:26px 22px;box-shadow:0 6px 24px rgba(0,0,0,.35);font-family:"Noto Serif JP","Yu Mincho",serif}
+.paper .pc{text-align:center;font-size:1.4rem;letter-spacing:.6em;margin:0 0 18px;font-weight:700}
+.pt{width:100%;border-collapse:collapse;font-size:.9rem}.pt th,.pt td{border:1px solid #999;padding:8px 10px;text-align:left;vertical-align:top}
+.pt th{width:30%;background:#eeebe2;font-weight:600}
+.mono{font-family:ui-monospace,monospace;font-size:.72rem;word-break:break-all}
+.blank{color:#b36b00!important;font-style:italic}
+.hz td:nth-child(2){font-weight:700;color:var(--gold);text-align:center;width:3em}
+.chain{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.st{position:relative;display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:.82rem;color:var(--mute)}
+.st b{color:var(--fg);font-size:.95rem}.st em{font-style:normal;font-weight:700;margin-top:4px}
+.okm{color:#2fbf7a}
+.frames{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.frames figure{padding:6px}.frames svg text{fill:#fff;font-size:9px}
+.nouhin{border:0;padding-block:20px 0}
+.nh{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.nh div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.nh b{display:block;color:var(--gold);font-size:1.1rem}.nh span{color:var(--mute);font-size:.86rem}
+@media (max-width:640px){.chain,.frames{grid-template-columns:1fr 1fr}.paper{padding:18px 12px}.pt th{width:36%}}
+@media print{.wm span{opacity:.08}.paper{box-shadow:none;border:1px solid #999}}
+</style>
+<style>
+/* novejapa.com トップと同じ見た目に上書き (2026-12-27) */
+main h2{font-size:1.5rem;margin:48px 0 20px}
+.khero{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;margin-top:0;padding-top:8px}
+.khero h1{letter-spacing:.14em}
+.kc,.kn,.kp,.kw,.ks,.kprice,.kflow li,.kform{border-radius:10px}
+.kc h3,.kp h3,.kw h3,.ks h3{color:var(--cyan)}
+.kp,.ks{background:var(--card);border-color:var(--line)}
+.kc:hover,.kp:hover,.ks:hover{transform:none}
+.kbtn{background:none;color:var(--gold)}.kbtn:hover{background:var(--gold);color:#000}
+.kbadge,.opts label{border-radius:8px}
+</style>
+<style>
+.rep section.ch{padding:0;margin:0;border:0;background:none}.ch>h3{margin-top:30px}
+.t th{white-space:nowrap}
+.lv{font-weight:700;text-align:center;width:3.4em;white-space:nowrap}.lv0{color:#2fbf7a}.lv1{color:var(--gold)}.lv2{color:#e0405e}
+.pdfl{margin:14px 0 0}
+.paper table{color:#1a1a1a}
+.fpt{margin-top:6px}.fpt th{color:#1a1a1a}.fpt td{word-break:break-all}
+.tabs{flex-wrap:wrap;position:static}
+.sum{margin-bottom:12px}
+@media print{
+ @page{size:A4;margin:12mm}
+ :root{--bg:#fff;--card:#fff;--fg:#111;--mute:#444;--line:#bbb;--cyan:#05647a;--gold:#8a5a00;--text:#111}
+ html,body{background:#fff!important;color:#111!important}
+ body{font-size:11px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .tabs,header.nav,footer,.top,.end,.pdfl,.nouhin{display:none!important}
+ main.wrap{max-width:none;padding:0}
+ .rep{border:0;margin:0;overflow:visible;break-inside:auto;background:#fff}
+ .cov{background:none}.tw{overflow:visible}table.t{min-width:0}
+ .rep section.ch,.tw,tr,figure,.sum,.chain,.paper,.cant{break-inside:avoid}
+ .ch>h3{margin-top:18px}
+ .wm{z-index:5!important;pointer-events:none}.wm span{opacity:.07!important;color:#000!important}
+ h3,p>b{break-after:avoid}
+ .frames{grid-template-columns:repeat(4,1fr)}.chain{grid-template-columns:repeat(4,1fr)}
+ .st b{color:#111}
+}
+</style>
+</head>
+<body>
+<div class="wm" aria-hidden="true"><span>見本（架空の案件）</span></div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/">NOVE<span>∞</span></a>
+  <button class="menu-btn" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+</div>
+<nav id="menu" hidden><a href="/kurumasona/">車ソナー</a><a href="https://novejapa.com/nove-fx-hub/">NOVE FX HUB</a><a href="index.html">解析（準備中）</a><a href="/#contact">お問い合わせ</a></nav>
+</header>
+<script>
+(function(){
+  var btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
+  function set(open){ menu.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  btn.addEventListener('click', function(){ set(menu.hidden); });
+  menu.addEventListener('click', function(e){ if (e.target.tagName === 'A') set(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') set(false); });
+})();
+</script>
+<main class="wrap">
+<div class="top"><h1>お仕事・お困りごと別の見本</h1>
+<p class="fic">⚠️ F〜Jの5件とも架空の案件です。人物・会社・場所・数値はすべて見本用に作ったもので、実在の事件とは関係ありません。</p>
+<p class="note">わかることとわからないことを分けて書きます。法律の判断は行いません。</p></div>
+<nav class="tabs" aria-label="見本の切り替え"><a href="#sF">F 社労士・人事</a><a href="#sG">G 介護・保育</a><a href="#sH">H 騒音</a><a href="#sI">I いじめの記録</a><a href="#sJ">J 探偵・調査会社</a></nav>
+<article class="rep" id="sF">
+<div class="cov">
+<div class="no">見本F ・ 社労士・企業の人事の方向け ・ 架空の案件</div>
+<h2><span class="tag">見本</span>面談の録音を、話し手ごと・時刻ごとに整理</h2>
+<div class="meta"><div>データ<b>面談の録音 1本・31分40秒</b></div><div>条件<b>小さな会議室・キーボードの音・1人の声が小さい</b></div><div>知りたいこと<b>誰がどれだけ話したか／該当の発言の時刻</b></div></div>
+<p class="pdfl"><a class="btn" href="pdf/sample-F.pdf" target="_blank" rel="noopener">PDFで見る</a></p>
+</div>
+<div class="bd">
+<section class="ch" data-ch="1"><h3>① 表紙</h3><div class="paper"><p class="pc">解析報告書</p><table class="pt"><tr><th>件名</th><td>面談の録音を、話し手ごと・時刻ごとに整理</td></tr><tr><th>報告書番号</th><td>SAMPLE-F（架空の案件）</td></tr><tr><th>ご依頼者</th><td>企業の人事担当（本人の同意を得て提出された録音）</td></tr><tr><th>対象データ</th><td>面談の録音 1本・31分40秒</td></tr><tr><th>作成日</th><td>2026年11月6日（見本の日付）</td></tr><tr><th>作成者</th><td>NOVE∞ 解析担当</td></tr></table></div></section>
+<section class="ch" data-ch="2"><h3>② 依頼内容と預かったデータ</h3><p><b>知りたいこと</b></p><ol><li>上司と社員が、それぞれどれだけ話したか</li><li>申し出のあった2つの言い回しが、何分に何回出るか</li><li>面談全体の流れ</li></ol><div class="tw"><table class="t"><tr><th>お預かりしたデータ</th><th>長さ・大きさ</th><th>状態</th></tr><tr><td>面談の録音</td><td>31分40秒・1チャンネル</td><td>片方の声が小さい</td></tr></table></div></section>
+<section class="ch" data-ch="3"><h3>③ 解析の手順と使った方法</h3><div class="tw"><table class="t"><tr><th>順</th><th>手順</th><th>行ったこと</th></tr><tr><td class="tm">1</td><td>受け取り</td><td>データの指紋を記録し、複製を作る。解析は複製だけに行う</td></tr><tr><td class="tm">2</td><td>文字起こし</td><td>3種類の方法で別々に文字にし、食い違う所を人が聞き直す</td></tr><tr><td class="tm">3</td><td>話し手の区別</td><td>声の違いと会話の流れで分ける。名前はご依頼者の指定に従う</td></tr><tr><td class="tm">4</td><td>言い回しの検索</td><td>指定の言い回しを文字起こしから探し、音を聞き直して確かめる</td></tr><tr><td class="tm">5</td><td>確認と報告</td><td>数字と時刻を元データで見直し、確かさを付けて書く。最後に指紋をもう一度照合する</td></tr></table></div></section>
+<section class="ch" data-ch="4"><h3>④ 要約</h3><div class="sum"><div><small>甲（上司）が話した長さ</small><b>16分50秒</b></div><div><small>乙（社員）が話した長さ</small><b>4分30秒</b></div><div><small>甲が話した割合（2人の発話中）</small><b>79%</b></div><div><small>指定の言い回し</small><b data-sum="ev_n">5回</b></div></div><div class="tw"><table class="t"><tr><th>知りたいこと</th><th>答え</th><th>確かさ</th></tr><tr><td>話した長さ</td><td>甲 16分50秒／乙 4分30秒</td><td class="lv lv1">中</td></tr><tr><td>指定の言い回し</td><td>「やる気がないなら帰っていい」3回、「新人以下だよ」2回</td><td class="lv lv0">高</td></tr><tr><td>全体の流れ</td><td>下の文字起こしのとおり</td><td class="lv lv1">中</td></tr></table></div></section>
+<section class="ch" data-ch="5"><h3>⑤ 文字起こし（抜粋）と言い回しの一覧</h3><p class="note">確かさ：<b class="lv0">高</b>＝映像・音にはっきり残っている／<b class="lv1">中</b>＝条件が悪い部分があり、幅をもって言える／<b class="lv2">低</b>＝手がかりが少なく、参考まで。</p><div class="tw"><table class="t"><tr><th>時刻</th><th>話し手</th><th>発言</th><th>確かさ</th></tr><tr><td class="tm">00:15</td><td>甲</td><td>今月の数字の話をします。座って。</td><td class="lv lv0">高</td></tr><tr><td class="tm">03:20</td><td>甲</td><td>やる気がないなら帰っていい。</td><td class="lv lv0">高</td></tr><tr><td class="tm">03:26</td><td>乙</td><td>…すみません。〔聞き取れない 1.5秒〕</td><td class="lv lv2">低</td></tr><tr><td class="tm">09:05</td><td>甲</td><td>やる気がないなら帰っていい、と言ってる。</td><td class="lv lv0">高</td></tr><tr><td class="tm">14:48</td><td>甲</td><td>それ、新人以下だよ。</td><td class="lv lv0">高</td></tr><tr><td class="tm">14:53</td><td>乙</td><td>引き継ぎの資料が、まだいただけていなくて。</td><td class="lv lv1">中</td></tr><tr><td class="tm">21:30</td><td>甲</td><td>だから、やる気がないなら帰っていいって。</td><td class="lv lv0">高</td></tr><tr><td class="tm">27:02</td><td>甲</td><td>正直、新人以下だよ。</td><td class="lv lv0">高</td></tr><tr><td class="tm">30:58</td><td>乙</td><td>分かりました。失礼します。</td><td class="lv lv1">中</td></tr></table></div><p><b>指定の言い回しが出た時刻</b></p><div class="tw"><table class="t" data-t="ev"><tr><th>時刻</th><th>言い回し</th></tr><tr><td class="tm">03:20</td><td>やる気がないなら帰っていい</td></tr><tr><td class="tm">09:05</td><td>やる気がないなら帰っていい</td></tr><tr><td class="tm">14:48</td><td>新人以下だよ</td></tr><tr><td class="tm">21:30</td><td>やる気がないなら帰っていい</td></tr><tr><td class="tm">27:02</td><td>新人以下だよ</td></tr></table></div></section>
+<section class="ch" data-ch="6"><h3>⑥ 図</h3><figure><svg viewBox="0 0 600 220" role="img" aria-label="話した長さ"><line x1="40" y1="160" x2="585" y2="160" stroke="currentColor" opacity=".25"/><rect x="50.0" y="30.0" width="159.0" height="130.0" rx="3" fill="#00d2ff"/><text x="50.0" y="22.0">16.8分</text><text x="50.0" y="178">甲（上司）</text><rect x="315.0" y="125.2" width="159.0" height="34.8" rx="3" fill="#00d2ff"/><text x="315.0" y="117.2">4.5分</text><text x="315.0" y="178">乙（社員）</text></svg><figcaption>話した長さの比べ（分）。沈黙や重なりは別に扱います。</figcaption></figure></section>
+<section class="ch" data-ch="7"><h3>⑦ 言えること・言えないこと</h3><div class="tw"><table class="t"><tr><th>言えること</th><th>確かさ</th></tr><tr><td>指定の言い回しは合わせて5回出ている</td><td class="lv lv0">高</td></tr><tr><td>甲の方が長く話している</td><td class="lv lv0">高</td></tr><tr><td>乙は14:53に引き継ぎ資料に触れている</td><td class="lv lv1">中</td></tr></table></div><ul class="cant"><li>パワーハラスメントにあたるかどうかは判断しません。</li><li>録音していない日のことは分かりません。</li><li>声の様子から、気持ちや健康状態は判断しません。</li></ul></section>
+<section class="ch" data-ch="8"><h3>⑧ 保全の記録</h3><div class="chain"><div class="st"><b>1 受け取り</b><span>11/02 14:05</span><span>手渡し</span><em class="okm">指紋を記録</em></div><div class="st"><b>2 複製</b><span>11/02 14:09</span><span>解析用の複製を作成</span><em class="okm">一致 ✓</em></div><div class="st"><b>3 解析後</b><span>11/05 18:40</span><span>元データを再確認</span><em class="okm">一致 ✓</em></div><div class="st"><b>4 返却</b><span>11/06 10:15</span><span>元データを返却</span><em class="okm">一致 ✓</em></div></div><p><b>指紋の一覧（SHA-256・見本の値）</b></p><table class="pt fpt"><tr><th>面談の録音</th><td class="mono">dc216df9c3e5ae060f5f30f239f23f3d89eb5d0330b5e3bffb96baa684d09c9f</td></tr></table><p class="note">解析は複製だけに対して行い、元データには書き込んでいません。日付と値は見本です。</p></section>
+<section class="ch" data-ch="9"><h3>⑨ 用語の説明</h3><div class="tw"><table class="t"><tr><th>言葉</th><th>意味</th></tr><tr><td>データの指紋（SHA-256）</td><td>データから計算する64文字の値。1文字でも中身が変わると別の値になるので、同じデータかを照合できます。</td></tr><tr><td>確かさ（高・中・低）</td><td>解析担当が、その項目の手がかりの残り方を3段階で示したもの。確率や正解率ではありません。</td></tr><tr><td>甲・乙・丙（Ａ・Ｂ・Ｃ）</td><td>話し手を区別するための記号。声だけで氏名は決めません。</td></tr><tr><td>〔聞き取れない〕</td><td>言葉が判別できない所。推測で埋めず、長さだけを書きます。</td></tr></table></div></section>
+<p class="proc">解析手順 第2版 ・ 見本（架空の案件）</p>
+</div>
+</article><article class="rep" id="sG">
+<div class="cov">
+<div class="no">見本G ・ 介護・保育の施設とご家族向け ・ 架空の案件</div>
+<h2><span class="tag">見本</span>見守りカメラで、夜間に誰がいつ部屋にいたかを整理</h2>
+<div class="meta"><div>データ<b>居室の見守りカメラ・20:00〜翌6:00</b></div><div>条件<b>暗い部屋・白黒の映像・家具の陰</b></div><div>知りたいこと<b>職員が何時に来たか／間隔</b></div></div>
+<p class="pdfl"><a class="btn" href="pdf/sample-G.pdf" target="_blank" rel="noopener">PDFで見る</a></p>
+</div>
+<div class="bd">
+<section class="ch" data-ch="1"><h3>① 表紙</h3><div class="paper"><p class="pc">解析報告書</p><table class="pt"><tr><th>件名</th><td>見守りカメラで、夜間に誰がいつ部屋にいたかを整理</td></tr><tr><th>報告書番号</th><td>SAMPLE-G（架空の案件）</td></tr><tr><th>ご依頼者</th><td>ご家族（施設の同意を得た映像）</td></tr><tr><th>対象データ</th><td>居室の見守りカメラ・20:00〜翌6:00</td></tr><tr><th>作成日</th><td>2026年11月6日（見本の日付）</td></tr><tr><th>作成者</th><td>NOVE∞ 解析担当</td></tr></table></div></section>
+<section class="ch" data-ch="2"><h3>② 依頼内容と預かったデータ</h3><p><b>知りたいこと</b></p><ol><li>職員は何時に部屋に入り、何時に出たか</li><li>訪室の間がいちばん長く空いたのはどれだけか</li><li>3時ごろの物音の時、何が映っているか</li></ol><div class="tw"><table class="t"><tr><th>お預かりしたデータ</th><th>長さ・大きさ</th><th>状態</th></tr><tr><td>見守りカメラの映像</td><td>10時間・640×360</td><td>夜間は白黒</td></tr></table></div></section>
+<section class="ch" data-ch="3"><h3>③ 解析の手順と使った方法</h3><div class="tw"><table class="t"><tr><th>順</th><th>手順</th><th>行ったこと</th></tr><tr><td class="tm">1</td><td>受け取り</td><td>データの指紋を記録し、複製を作る。解析は複製だけに行う</td></tr><tr><td class="tm">2</td><td>コマの確認</td><td>映像を1コマずつに分け、動きのある区間を人が見直す</td></tr><tr><td class="tm">3</td><td>位置と距離</td><td>画面の中の大きさが分かる物を物差しにして、幅で見積もる</td></tr><tr><td class="tm">4</td><td>時計の確認</td><td>カメラの表示時刻を、同じ夜の電話の着信と照らして確かめる</td></tr><tr><td class="tm">5</td><td>確認と報告</td><td>数字と時刻を元データで見直し、確かさを付けて書く。最後に指紋をもう一度照合する</td></tr></table></div></section>
+<section class="ch" data-ch="4"><h3>④ 要約</h3><div class="sum"><div><small>職員の訪室</small><b data-sum="visit_n">4回</b></div><div><small>いちばん長い間隔</small><b data-sum="gap">3時間8分</b></div><div><small>起き上がりの動き</small><b>03:12〜03:19</b></div><div><small>床に倒れる様子</small><b><span class="un">映る範囲では確認できない</span></b></div></div><div class="tw"><table class="t"><tr><th>知りたいこと</th><th>答え</th><th>確かさ</th></tr><tr><td>訪室の時刻</td><td>4回（下の表）</td><td class="lv lv0">高</td></tr><tr><td>最も長い間隔</td><td>3時間8分</td><td class="lv lv0">高</td></tr><tr><td>3時ごろ</td><td>ベッド上で起き上がる動き。足元は家具の陰で見えません</td><td class="lv lv1">中</td></tr></table></div></section>
+<section class="ch" data-ch="5"><h3>⑤ 時刻表（主な出来事）</h3><p class="note">確かさ：<b class="lv0">高</b>＝映像・音にはっきり残っている／<b class="lv1">中</b>＝条件が悪い部分があり、幅をもって言える／<b class="lv2">低</b>＝手がかりが少なく、参考まで。</p><p><b>職員の訪室</b></p><div class="tw"><table class="t" data-t="visit"><tr><th>入室</th><th>退室</th></tr><tr><td class="tm">21:05</td><td>21:11</td></tr><tr><td class="tm">23:40</td><td>23:44</td></tr><tr><td class="tm">01:55</td><td>02:02</td></tr><tr><td class="tm">05:10</td><td>05:21</td></tr></table></div><div class="tw"><table class="t"><tr><th>時刻</th><th>わかったこと</th><th>確かさ</th></tr><tr><td class="tm">20:00</td><td>利用者はベッドに横になっている</td><td class="lv lv0">高</td></tr><tr><td class="tm">21:05</td><td>職員1が入室し、枕元で作業する</td><td class="lv lv0">高</td></tr><tr><td class="tm">03:12</td><td>利用者が上半身を起こす</td><td class="lv lv1">中</td></tr><tr><td class="tm">03:14</td><td>物音が1回。画面内に落ちた物は見えない</td><td class="lv lv1">中</td></tr><tr><td class="tm">03:19</td><td>利用者が再び横になる</td><td class="lv lv1">中</td></tr><tr><td class="tm">05:10</td><td>職員2が入室し、照明をつける</td><td class="lv lv0">高</td></tr></table></div></section>
+<section class="ch" data-ch="6"><h3>⑥ 図</h3><figure><svg viewBox="0 0 600 102" role="img" aria-label="訪室の時刻"><text x="4" y="28">職員の訪室</text><line x1="70" y1="24" x2="585" y2="24" stroke="currentColor" opacity=".12"/><rect x="125.8" y="16" width="5.1" height="16" rx="3" fill="#00d2ff"/><rect x="258.8" y="16" width="3.4" height="16" rx="3" fill="#00d2ff"/><rect x="374.7" y="16" width="6.0" height="16" rx="3" fill="#00d2ff"/><rect x="542.1" y="16" width="9.4" height="16" rx="3" fill="#00d2ff"/><text x="4" y="62">起き上がり</text><line x1="70" y1="58" x2="585" y2="58" stroke="currentColor" opacity=".12"/><rect x="440.8" y="50" width="6.0" height="16" rx="3" fill="#ffaa00"/><text x="58.0" y="98">20:00</text><text x="264.0" y="98">0:00</text><text x="545.0" y="98">6:00</text></svg><figcaption>20:00〜翌6:00の訪室と起き上がり。帯の長さが部屋にいた時間です。</figcaption></figure></section>
+<section class="ch" data-ch="7"><h3>⑦ 言えること・言えないこと</h3><div class="tw"><table class="t"><tr><th>言えること</th><th>確かさ</th></tr><tr><td>この夜の訪室は4回</td><td class="lv lv0">高</td></tr><tr><td>最も長い間隔は3時間8分</td><td class="lv lv0">高</td></tr><tr><td>03:12〜03:19に起き上がる動きがある</td><td class="lv lv1">中</td></tr></table></div><ul class="cant"><li>家具の陰や画面の外で何があったかは分かりません。</li><li>介護の内容が適切かどうかは判断しません。</li><li>体の状態や痛みの有無は、映像からは判断しません。</li><li>職員の氏名は映像だけでは特定しません。</li></ul></section>
+<section class="ch" data-ch="8"><h3>⑧ 保全の記録</h3><div class="chain"><div class="st"><b>1 受け取り</b><span>11/02 14:05</span><span>手渡し</span><em class="okm">指紋を記録</em></div><div class="st"><b>2 複製</b><span>11/02 14:09</span><span>解析用の複製を作成</span><em class="okm">一致 ✓</em></div><div class="st"><b>3 解析後</b><span>11/05 18:40</span><span>元データを再確認</span><em class="okm">一致 ✓</em></div><div class="st"><b>4 返却</b><span>11/06 10:15</span><span>元データを返却</span><em class="okm">一致 ✓</em></div></div><p><b>指紋の一覧（SHA-256・見本の値）</b></p><table class="pt fpt"><tr><th>見守りカメラの映像</th><td class="mono">a5192de9bbcc2dc5ffd7154ccbd5940434bdcda68a8740d3c6f6998d1367be36</td></tr></table><p class="note">解析は複製だけに対して行い、元データには書き込んでいません。日付と値は見本です。</p></section>
+<section class="ch" data-ch="9"><h3>⑨ 用語の説明</h3><div class="tw"><table class="t"><tr><th>言葉</th><th>意味</th></tr><tr><td>データの指紋（SHA-256）</td><td>データから計算する64文字の値。1文字でも中身が変わると別の値になるので、同じデータかを照合できます。</td></tr><tr><td>確かさ（高・中・低）</td><td>解析担当が、その項目の手がかりの残り方を3段階で示したもの。確率や正解率ではありません。</td></tr><tr><td>人物1・人物2</td><td>映っている人を区別するための番号。顔などから誰かを特定はしません。</td></tr><tr><td>時計のずれ</td><td>カメラや機器が表示する時刻と実際の時刻の差。同じ出来事が映る場面から合わせます。</td></tr><tr><td>コマ写真</td><td>映像の1枚を、明るさや大きさを変えずにそのまま切り出した画像。</td></tr></table></div></section>
+<p class="proc">解析手順 第2版 ・ 見本（架空の案件）</p>
+</div>
+</article><article class="rep" id="sH">
+<div class="cov">
+<div class="no">見本H ・ 近所の騒音でお困りの方向け ・ 架空の案件</div>
+<h2><span class="tag">見本</span>大きな物音を、時刻ごとに表と図にする</h2>
+<div class="meta"><div>データ<b>自室で録った音声 5日分</b></div><div>条件<b>壁ごし・外の車の音・テレビの音</b></div><div>知りたいこと<b>いつ・どれくらい大きな音があったか</b></div></div>
+<p class="pdfl"><a class="btn" href="pdf/sample-H.pdf" target="_blank" rel="noopener">PDFで見る</a></p>
+</div>
+<div class="bd">
+<section class="ch" data-ch="1"><h3>① 表紙</h3><div class="paper"><p class="pc">解析報告書</p><table class="pt"><tr><th>件名</th><td>大きな物音を、時刻ごとに表と図にする</td></tr><tr><th>報告書番号</th><td>SAMPLE-H（架空の案件）</td></tr><tr><th>ご依頼者</th><td>集合住宅の住人（個人）</td></tr><tr><th>対象データ</th><td>自室で録った音声 5日分</td></tr><tr><th>作成日</th><td>2026年11月6日（見本の日付）</td></tr><tr><th>作成者</th><td>NOVE∞ 解析担当</td></tr></table></div></section>
+<section class="ch" data-ch="2"><h3>② 依頼内容と預かったデータ</h3><p><b>知りたいこと</b></p><ol><li>大きな物音があった日時と長さ</li><li>夜10時から朝6時の間に何回あったか</li><li>音の大きさはどう違うか</li></ol><div class="tw"><table class="t"><tr><th>お預かりしたデータ</th><th>長さ・大きさ</th><th>状態</th></tr><tr><td>録音 10/12〜10/16</td><td>5本・合計34時間</td><td>同じ機器・同じ置き場所（ご依頼者の申告）</td></tr></table></div></section>
+<section class="ch" data-ch="3"><h3>③ 解析の手順と使った方法</h3><div class="tw"><table class="t"><tr><th>順</th><th>手順</th><th>行ったこと</th></tr><tr><td class="tm">1</td><td>受け取り</td><td>データの指紋を記録し、複製を作る。解析は複製だけに行う</td></tr><tr><td class="tm">2</td><td>音の大きさ</td><td>短い区切りごとに大きさを計算し、静かな時間との差を出す</td></tr><tr><td class="tm">3</td><td>聞き直し</td><td>大きい区間を人が聞き、車の音など外の音を除く</td></tr><tr><td class="tm">4</td><td>確認と報告</td><td>数字と時刻を元データで見直し、確かさを付けて書く。最後に指紋をもう一度照合する</td></tr></table></div></section>
+<section class="ch" data-ch="4"><h3>④ 要約</h3><div class="sum"><div><small>大きな物音</small><b data-sum="n">8回</b></div><div><small>うち夜10時〜朝6時</small><b data-sum="late">6回</b></div><div><small>長さの合計</small><b data-sum="dur">199秒</b></div><div><small>最も大きい差</small><b data-sum="max">+24 dB</b></div></div><div class="tw"><table class="t"><tr><th>知りたいこと</th><th>答え</th><th>確かさ</th></tr><tr><td>日時と長さ</td><td>下の表</td><td class="lv lv0">高</td></tr><tr><td>夜10時〜朝6時</td><td>6回</td><td class="lv lv0">高</td></tr><tr><td>大きさの違い</td><td>静かな時との差で比較（下の図）</td><td class="lv lv1">中</td></tr></table></div></section>
+<section class="ch" data-ch="5"><h3>⑤ 時刻表（主な出来事）</h3><p class="note">確かさ：<b class="lv0">高</b>＝映像・音にはっきり残っている／<b class="lv1">中</b>＝条件が悪い部分があり、幅をもって言える／<b class="lv2">低</b>＝手がかりが少なく、参考まで。</p><div class="tw"><table class="t" data-t="noise"><tr><th>日付</th><th>時刻</th><th>長さ（秒）</th><th>静かな時との差（dB）</th></tr><tr><td class="tm">10/12</td><td>21:48</td><td>14</td><td>18</td></tr><tr><td class="tm">10/12</td><td>23:15</td><td>35</td><td>22</td></tr><tr><td class="tm">10/13</td><td>22:31</td><td>20</td><td>19</td></tr><tr><td class="tm">10/14</td><td>06:05</td><td>8</td><td>12</td></tr><tr><td class="tm">10/14</td><td>23:02</td><td>48</td><td>24</td></tr><tr><td class="tm">10/15</td><td>22:10</td><td>16</td><td>15</td></tr><tr><td class="tm">10/16</td><td>00:26</td><td>27</td><td>21</td></tr><tr><td class="tm">10/16</td><td>23:41</td><td>31</td><td>20</td></tr></table></div></section>
+<section class="ch" data-ch="6"><h3>⑥ 図</h3><figure><svg viewBox="0 0 600 220" role="img" aria-label="日ごとの回数"><line x1="40" y1="160" x2="585" y2="160" stroke="currentColor" opacity=".25"/><rect x="50.0" y="30.0" width="63.6" height="130.0" rx="3" fill="#00d2ff"/><text x="50.0" y="22.0">2回</text><text x="50.0" y="178">10/12</text><rect x="156.0" y="95.0" width="63.6" height="65.0" rx="3" fill="#00d2ff"/><text x="156.0" y="87.0">1回</text><text x="156.0" y="178">10/13</text><rect x="262.0" y="30.0" width="63.6" height="130.0" rx="3" fill="#00d2ff"/><text x="262.0" y="22.0">2回</text><text x="262.0" y="178">10/14</text><rect x="368.0" y="95.0" width="63.6" height="65.0" rx="3" fill="#00d2ff"/><text x="368.0" y="87.0">1回</text><text x="368.0" y="178">10/15</text><rect x="474.0" y="30.0" width="63.6" height="130.0" rx="3" fill="#00d2ff"/><text x="474.0" y="22.0">2回</text><text x="474.0" y="178">10/16</text></svg><figcaption>日ごとの回数。</figcaption></figure><figure><svg viewBox="0 0 600 220" role="img" aria-label="音の大きさ"><line x1="40" y1="160" x2="585" y2="160" stroke="currentColor" opacity=".25"/><rect x="50.0" y="30.0" width="79.5" height="130.0" rx="3" fill="#00d2ff"/><text x="50.0" y="22.0">22</text><text x="50.0" y="178">10/12 23:15</text><rect x="182.5" y="89.1" width="79.5" height="70.9" rx="3" fill="#00d2ff"/><text x="182.5" y="81.1">12</text><text x="182.5" y="178">10/14 06:05</text><rect x="315.0" y="71.4" width="79.5" height="88.6" rx="3" fill="#00d2ff"/><text x="315.0" y="63.4">15</text><text x="315.0" y="178">10/15 22:10</text><rect x="447.5" y="41.8" width="79.5" height="118.2" rx="3" fill="#00d2ff"/><text x="447.5" y="33.8">20</text><text x="447.5" y="178">10/16 23:41</text></svg><figcaption>主な回の大きさ（静かな時との差・dB）。騒音計の値ではありません。</figcaption></figure></section>
+<section class="ch" data-ch="7"><h3>⑦ 言えること・言えないこと</h3><div class="tw"><table class="t"><tr><th>言えること</th><th>確かさ</th></tr><tr><td>5日間の録音に、大きな物音が8回ある</td><td class="lv lv0">高</td></tr><tr><td>そのうち6回は夜10時〜朝6時</td><td class="lv lv0">高</td></tr></table></div><ul class="cant"><li>騒音計で測った値（騒音レベル）ではないため、基準値との比較はできません。</li><li>どの部屋の誰が出した音かは、録音だけでは特定できません。</li><li>我慢の限度を超えるかどうかは判断しません。</li><li>録音機の置き場所が変わった場合、日ごとの比較はできません。</li></ul></section>
+<section class="ch" data-ch="8"><h3>⑧ 保全の記録</h3><div class="chain"><div class="st"><b>1 受け取り</b><span>11/02 14:05</span><span>手渡し</span><em class="okm">指紋を記録</em></div><div class="st"><b>2 複製</b><span>11/02 14:09</span><span>解析用の複製を作成</span><em class="okm">一致 ✓</em></div><div class="st"><b>3 解析後</b><span>11/05 18:40</span><span>元データを再確認</span><em class="okm">一致 ✓</em></div><div class="st"><b>4 返却</b><span>11/06 10:15</span><span>元データを返却</span><em class="okm">一致 ✓</em></div></div><p><b>指紋の一覧（SHA-256・見本の値）</b></p><table class="pt fpt"><tr><th>録音 10/12〜10/16</th><td class="mono">634d2bfce468880df7d319d03b9088398797b6f8340f3fa83c83abc7c8666272</td></tr></table><p class="note">解析は複製だけに対して行い、元データには書き込んでいません。日付と値は見本です。</p></section>
+<section class="ch" data-ch="9"><h3>⑨ 用語の説明</h3><div class="tw"><table class="t"><tr><th>言葉</th><th>意味</th></tr><tr><td>データの指紋（SHA-256）</td><td>データから計算する64文字の値。1文字でも中身が変わると別の値になるので、同じデータかを照合できます。</td></tr><tr><td>確かさ（高・中・低）</td><td>解析担当が、その項目の手がかりの残り方を3段階で示したもの。確率や正解率ではありません。</td></tr><tr><td>録音内の大きさの差（dB）</td><td>同じ録音の静かな時間と比べた差。騒音計で測った値（騒音レベル）ではありません。</td></tr><tr><td>時計のずれ</td><td>カメラや機器が表示する時刻と実際の時刻の差。同じ出来事が映る場面から合わせます。</td></tr></table></div></section>
+<p class="proc">解析手順 第2版 ・ 見本（架空の案件）</p>
+</div>
+</article><article class="rep" id="sI">
+<div class="cov">
+<div class="no">見本I ・ お子さまの保護者向け ・ 架空の案件</div>
+<h2><span class="tag">見本</span>お子さまが持ち帰った録音を、聞き取れない所も含めて文字に</h2>
+<div class="meta"><div>データ<b>かばんの中で録った音声・22分</b></div><div>条件<b>屋外・風の音・布ごし・声が遠い</b></div><div>知りたいこと<b>何と言われているか／回数</b></div></div>
+<p class="pdfl"><a class="btn" href="pdf/sample-I.pdf" target="_blank" rel="noopener">PDFで見る</a></p>
+</div>
+<div class="bd">
+<section class="ch" data-ch="1"><h3>① 表紙</h3><div class="paper"><p class="pc">解析報告書</p><table class="pt"><tr><th>件名</th><td>お子さまが持ち帰った録音を、聞き取れない所も含めて文字に</td></tr><tr><th>報告書番号</th><td>SAMPLE-I（架空の案件）</td></tr><tr><th>ご依頼者</th><td>保護者</td></tr><tr><th>対象データ</th><td>かばんの中で録った音声・22分</td></tr><tr><th>作成日</th><td>2026年11月6日（見本の日付）</td></tr><tr><th>作成者</th><td>NOVE∞ 解析担当</td></tr></table></div></section>
+<section class="ch" data-ch="2"><h3>② 依頼内容と預かったデータ</h3><p><b>知りたいこと</b></p><ol><li>録音の中で、お子さまが何と言われているか</li><li>同じ呼び方が何回出るか</li><li>聞き取れない所はどれだけあるか</li></ol><div class="tw"><table class="t"><tr><th>お預かりしたデータ</th><th>長さ・大きさ</th><th>状態</th></tr><tr><td>下校時の録音</td><td>22分10秒・1チャンネル</td><td>風の音と布のこすれる音が大きい</td></tr></table></div></section>
+<section class="ch" data-ch="3"><h3>③ 解析の手順と使った方法</h3><div class="tw"><table class="t"><tr><th>順</th><th>手順</th><th>行ったこと</th></tr><tr><td class="tm">1</td><td>受け取り</td><td>データの指紋を記録し、複製を作る。解析は複製だけに行う</td></tr><tr><td class="tm">2</td><td>文字起こし</td><td>3種類の方法で別々に文字にし、食い違う所を人が聞き直す</td></tr><tr><td class="tm">3</td><td>話し手の区別</td><td>声の違いと会話の流れで分ける。名前はご依頼者の指定に従う</td></tr><tr><td class="tm">4</td><td>回数の確認</td><td>該当の呼び方を1か所ずつ聞き直して数える</td></tr><tr><td class="tm">5</td><td>確認と報告</td><td>数字と時刻を元データで見直し、確かさを付けて書く。最後に指紋をもう一度照合する</td></tr></table></div></section>
+<section class="ch" data-ch="4"><h3>④ 要約</h3><div class="sum"><div><small>話し手</small><b>3人（本人・子1・子2）</b></div><div><small>該当の呼び方</small><b data-sum="ev_n">6回</b></div><div><small>うち子1</small><b>4回</b></div><div><small>聞き取れない長さ（全体）</small><b>約4分</b></div></div><div class="tw"><table class="t"><tr><th>知りたいこと</th><th>答え</th><th>確かさ</th></tr><tr><td>何と言われているか</td><td>下の文字起こしのとおり。呼び方は〔呼び名〕と伏せて表示（見本のため）</td><td class="lv lv1">中</td></tr><tr><td>回数</td><td>6回（子1が4回、子2が2回）</td><td class="lv lv1">中</td></tr><tr><td>聞き取れない所</td><td>全体で約4分</td><td class="lv lv1">中</td></tr></table></div></section>
+<section class="ch" data-ch="5"><h3>⑤ 文字起こし（抜粋）と呼び方の一覧</h3><p class="note">確かさ：<b class="lv0">高</b>＝映像・音にはっきり残っている／<b class="lv1">中</b>＝条件が悪い部分があり、幅をもって言える／<b class="lv2">低</b>＝手がかりが少なく、参考まで。</p><div class="tw"><table class="t"><tr><th>時刻</th><th>話し手</th><th>発言</th><th>確かさ</th></tr><tr><td class="tm">02:14</td><td>子1</td><td>ねえ、〔呼び名〕、これ持ってよ。</td><td class="lv lv1">中</td></tr><tr><td class="tm">02:19</td><td>本人</td><td>自分で持って。</td><td class="lv lv0">高</td></tr><tr><td class="tm">02:40</td><td>子2</td><td>〔呼び名〕が怒った。〔笑い声〕</td><td class="lv lv1">中</td></tr><tr><td class="tm">07:55</td><td>子1</td><td>〔呼び名〕は先に行ってて。</td><td class="lv lv1">中</td></tr><tr><td class="tm">12:03</td><td>子1</td><td>〔聞き取れない 3.0秒〕〔呼び名〕でしょ。</td><td class="lv lv2">低</td></tr><tr><td class="tm">18:31</td><td>子1</td><td>じゃあね、〔呼び名〕。</td><td class="lv lv0">高</td></tr><tr><td class="tm">18:36</td><td>本人</td><td>…その呼び方やめて。</td><td class="lv lv1">中</td></tr></table></div><p><b>呼び方が出た時刻</b></p><div class="tw"><table class="t" data-t="ev"><tr><th>時刻</th><th>話し手</th></tr><tr><td class="tm">02:14</td><td>子1</td></tr><tr><td class="tm">02:40</td><td>子2</td></tr><tr><td class="tm">07:55</td><td>子1</td></tr><tr><td class="tm">12:03</td><td>子1</td></tr><tr><td class="tm">12:09</td><td>子2</td></tr><tr><td class="tm">18:31</td><td>子1</td></tr></table></div></section>
+<section class="ch" data-ch="6"><h3>⑥ 図</h3><figure><svg viewBox="0 0 600 220" role="img" aria-label="時間帯ごとの回数"><line x1="40" y1="160" x2="585" y2="160" stroke="currentColor" opacity=".25"/><rect x="50.0" y="30.0" width="79.5" height="130.0" rx="3" fill="#00d2ff"/><text x="50.0" y="22.0">2回</text><text x="50.0" y="178">0〜5分</text><rect x="182.5" y="95.0" width="79.5" height="65.0" rx="3" fill="#00d2ff"/><text x="182.5" y="87.0">1回</text><text x="182.5" y="178">5〜10分</text><rect x="315.0" y="30.0" width="79.5" height="130.0" rx="3" fill="#00d2ff"/><text x="315.0" y="22.0">2回</text><text x="315.0" y="178">10〜15分</text><rect x="447.5" y="95.0" width="79.5" height="65.0" rx="3" fill="#00d2ff"/><text x="447.5" y="87.0">1回</text><text x="447.5" y="178">15〜22分</text></svg><figcaption>時間帯ごとの回数。</figcaption></figure></section>
+<section class="ch" data-ch="7"><h3>⑦ 言えること・言えないこと</h3><div class="tw"><table class="t"><tr><th>言えること</th><th>確かさ</th></tr><tr><td>該当の呼び方が6回聞き取れる</td><td class="lv lv1">中</td></tr><tr><td>18:36に本人がやめてほしいと言っている</td><td class="lv lv1">中</td></tr></table></div><ul class="cant"><li>いじめにあたるかどうかは判断しません。</li><li>子1・子2が誰かは、声だけでは特定しません。</li><li>聞き取れない所の言葉は推測しません。</li><li>お子さまの気持ちや心の状態は判断しません。</li></ul></section>
+<section class="ch" data-ch="8"><h3>⑧ 保全の記録</h3><div class="chain"><div class="st"><b>1 受け取り</b><span>11/02 14:05</span><span>手渡し</span><em class="okm">指紋を記録</em></div><div class="st"><b>2 複製</b><span>11/02 14:09</span><span>解析用の複製を作成</span><em class="okm">一致 ✓</em></div><div class="st"><b>3 解析後</b><span>11/05 18:40</span><span>元データを再確認</span><em class="okm">一致 ✓</em></div><div class="st"><b>4 返却</b><span>11/06 10:15</span><span>元データを返却</span><em class="okm">一致 ✓</em></div></div><p><b>指紋の一覧（SHA-256・見本の値）</b></p><table class="pt fpt"><tr><th>下校時の録音</th><td class="mono">afdf50ff2d09530b862eb3c983162012c6aba383ba11ce9a4d6f5327bd9be439</td></tr></table><p class="note">解析は複製だけに対して行い、元データには書き込んでいません。日付と値は見本です。</p></section>
+<section class="ch" data-ch="9"><h3>⑨ 用語の説明</h3><div class="tw"><table class="t"><tr><th>言葉</th><th>意味</th></tr><tr><td>データの指紋（SHA-256）</td><td>データから計算する64文字の値。1文字でも中身が変わると別の値になるので、同じデータかを照合できます。</td></tr><tr><td>確かさ（高・中・低）</td><td>解析担当が、その項目の手がかりの残り方を3段階で示したもの。確率や正解率ではありません。</td></tr><tr><td>甲・乙・丙（Ａ・Ｂ・Ｃ）</td><td>話し手を区別するための記号。声だけで氏名は決めません。</td></tr><tr><td>〔聞き取れない〕</td><td>言葉が判別できない所。推測で埋めず、長さだけを書きます。</td></tr></table></div></section>
+<p class="proc">解析手順 第2版 ・ 見本（架空の案件）</p>
+</div>
+</article><article class="rep" id="sJ">
+<div class="cov">
+<div class="no">見本J ・ 探偵・調査会社の方向け ・ 架空の案件</div>
+<h2><span class="tag">見本</span>撮影済みの映像を、第三者の立場で解析</h2>
+<div class="meta"><div>データ<b>手持ちカメラの映像 4本</b></div><div>条件<b>手ぶれ・遠距離・通行する車に隠れる</b></div><div>知りたいこと<b>対象の車が映る時刻と、同じ車と言えるか</b></div></div>
+<p class="pdfl"><a class="btn" href="pdf/sample-J.pdf" target="_blank" rel="noopener">PDFで見る</a></p>
+</div>
+<div class="bd">
+<section class="ch" data-ch="1"><h3>① 表紙</h3><div class="paper"><p class="pc">解析報告書</p><table class="pt"><tr><th>件名</th><td>撮影済みの映像を、第三者の立場で解析</td></tr><tr><th>報告書番号</th><td>SAMPLE-J（架空の案件）</td></tr><tr><th>ご依頼者</th><td>調査会社（自社で撮影した映像）</td></tr><tr><th>対象データ</th><td>手持ちカメラの映像 4本</td></tr><tr><th>作成日</th><td>2026年11月6日（見本の日付）</td></tr><tr><th>作成者</th><td>NOVE∞ 解析担当</td></tr></table></div></section>
+<section class="ch" data-ch="2"><h3>② 依頼内容と預かったデータ</h3><p><b>知りたいこと</b></p><ol><li>指定の車が映っている時刻と長さ</li><li>4本に映る車は同じ車と言えるか</li><li>運転していた人数</li></ol><div class="tw"><table class="t"><tr><th>お預かりしたデータ</th><th>長さ・大きさ</th><th>状態</th></tr><tr><td>映像1</td><td>55秒の該当区間を含む</td><td>手ぶれあり</td></tr><tr><td>映像2</td><td>22秒の該当区間を含む</td><td>手ぶれあり</td></tr><tr><td>映像3</td><td>90秒の該当区間を含む</td><td>手ぶれあり</td></tr><tr><td>映像4</td><td>25秒の該当区間を含む</td><td>手ぶれあり</td></tr></table></div></section>
+<section class="ch" data-ch="3"><h3>③ 解析の手順と使った方法</h3><div class="tw"><table class="t"><tr><th>順</th><th>手順</th><th>行ったこと</th></tr><tr><td class="tm">1</td><td>受け取り</td><td>データの指紋を記録し、複製を作る。解析は複製だけに行う</td></tr><tr><td class="tm">2</td><td>コマの確認</td><td>映像を1コマずつに分け、動きのある区間を人が見直す</td></tr><tr><td class="tm">3</td><td>位置と距離</td><td>画面の中の大きさが分かる物を物差しにして、幅で見積もる</td></tr><tr><td class="tm">4</td><td>特徴の照合</td><td>色・形・傷・飾りなど、見える特徴を4本の間で1つずつ比べる</td></tr><tr><td class="tm">5</td><td>確認と報告</td><td>数字と時刻を元データで見直し、確かさを付けて書く。最後に指紋をもう一度照合する</td></tr></table></div></section>
+<section class="ch" data-ch="4"><h3>④ 要約</h3><div class="sum"><div><small>映っている場面</small><b data-sum="n">4場面</b></div><div><small>長さの合計</small><b data-sum="dur">192秒</b></div><div><small>同じ車か</small><b><span class="un">特徴は矛盾しないが断定できない</span></b></div><div><small>ナンバー</small><b>映像1のみ一部読める</b></div></div><div class="tw"><table class="t"><tr><th>知りたいこと</th><th>答え</th><th>確かさ</th></tr><tr><td>時刻と長さ</td><td>4場面・合計192秒</td><td class="lv lv0">高</td></tr><tr><td>同じ車か</td><td>色・形・後ろの傷の位置は一致。ナンバーは映像1でしか確かめられません</td><td class="lv lv1">中</td></tr><tr><td>人数</td><td>映像3で運転席に1人。ほかは反射で見えません</td><td class="lv lv2">低</td></tr></table></div></section>
+<section class="ch" data-ch="5"><h3>⑤ 時刻表（主な出来事）</h3><p class="note">確かさ：<b class="lv0">高</b>＝映像・音にはっきり残っている／<b class="lv1">中</b>＝条件が悪い部分があり、幅をもって言える／<b class="lv2">低</b>＝手がかりが少なく、参考まで。</p><div class="tw"><table class="t" data-t="seg"><tr><th>始まり</th><th>終わり</th></tr><tr><td class="tm">10:02:10</td><td>10:03:05</td></tr><tr><td class="tm">10:17:40</td><td>10:18:02</td></tr><tr><td class="tm">11:05:00</td><td>11:06:30</td></tr><tr><td class="tm">11:48:15</td><td>11:48:40</td></tr></table></div><div class="tw"><table class="t"><tr><th>時刻</th><th>わかったこと</th><th>確かさ</th></tr><tr><td class="tm">10:02:10</td><td>灰色の乗用車が画面右から現れる。ナンバーの一部が読める</td><td class="lv lv1">中</td></tr><tr><td class="tm">10:17:40</td><td>同じ色・形の車が停まっている</td><td class="lv lv1">中</td></tr><tr><td class="tm">11:05:00</td><td>後ろの左側に傷のある灰色の車。運転席に1人</td><td class="lv lv1">中</td></tr><tr><td class="tm">11:48:15</td><td>灰色の車が画面左へ去る。傷は通行車に隠れる</td><td class="lv lv2">低</td></tr></table></div></section>
+<section class="ch" data-ch="6"><h3>⑥ 図</h3><figure><svg viewBox="0 0 600 68" role="img" aria-label="映っている時間"><text x="4" y="28">対象の車</text><line x1="70" y1="24" x2="585" y2="24" stroke="currentColor" opacity=".12"/><rect x="79.3" y="16" width="3.9" height="16" rx="3" fill="#00d2ff"/><rect x="145.8" y="16" width="3.0" height="16" rx="3" fill="#00d2ff"/><rect x="349.0" y="16" width="6.4" height="16" rx="3" fill="#00d2ff"/><rect x="534.6" y="16" width="3.0" height="16" rx="3" fill="#00d2ff"/><text x="58.0" y="64">10:00</text><text x="315.5" y="64">11:00</text><text x="545.0" y="64">12:00</text></svg><figcaption>10:00〜12:00のうち、車が映っている時間。空いている時間に何があったかは分かりません。</figcaption></figure></section>
+<section class="ch" data-ch="7"><h3>⑦ 言えること・言えないこと</h3><div class="tw"><table class="t"><tr><th>言えること</th><th>確かさ</th></tr><tr><td>4場面・合計192秒、灰色の乗用車が映っている</td><td class="lv lv0">高</td></tr><tr><td>映像1〜3の車の形と色は一致する</td><td class="lv lv1">中</td></tr></table></div><ul class="cant"><li>尾行や撮影などの調査は行いません。解析だけを行います。</li><li>4本が同じ車だと断定はできません。</li><li>人物の特定はしません。</li><li>撮影していない時間の行動は分かりません。</li></ul></section>
+<section class="ch" data-ch="8"><h3>⑧ 保全の記録</h3><div class="chain"><div class="st"><b>1 受け取り</b><span>11/02 14:05</span><span>手渡し</span><em class="okm">指紋を記録</em></div><div class="st"><b>2 複製</b><span>11/02 14:09</span><span>解析用の複製を作成</span><em class="okm">一致 ✓</em></div><div class="st"><b>3 解析後</b><span>11/05 18:40</span><span>元データを再確認</span><em class="okm">一致 ✓</em></div><div class="st"><b>4 返却</b><span>11/06 10:15</span><span>元データを返却</span><em class="okm">一致 ✓</em></div></div><p><b>指紋の一覧（SHA-256・見本の値）</b></p><table class="pt fpt"><tr><th>映像1</th><td class="mono">9e1eb7a9ad49ddac155a14221d6178fd6504e311905dadce71f1f9ccdfa79bfa</td></tr><tr><th>映像2</th><td class="mono">c40dee5a6bc2fa7f39e0a34b1affa6425c2eb31b27fc65dbe22997d27285adcd</td></tr><tr><th>映像3</th><td class="mono">1ed5c3496bb0297f48c818d456facf611d70a1e6f98d139f05da91aecdb099be</td></tr><tr><th>映像4</th><td class="mono">a773f5fe2b422f4dd3f5d539a9f52c9f34ba3b21e9ca0a14b1fd88a97d8e5a4c</td></tr></table><p class="note">解析は複製だけに対して行い、元データには書き込んでいません。日付と値は見本です。</p></section>
+<section class="ch" data-ch="9"><h3>⑨ 用語の説明</h3><div class="tw"><table class="t"><tr><th>言葉</th><th>意味</th></tr><tr><td>データの指紋（SHA-256）</td><td>データから計算する64文字の値。1文字でも中身が変わると別の値になるので、同じデータかを照合できます。</td></tr><tr><td>確かさ（高・中・低）</td><td>解析担当が、その項目の手がかりの残り方を3段階で示したもの。確率や正解率ではありません。</td></tr><tr><td>人物1・人物2</td><td>映っている人を区別するための番号。顔などから誰かを特定はしません。</td></tr><tr><td>時計のずれ</td><td>カメラや機器が表示する時刻と実際の時刻の差。同じ出来事が映る場面から合わせます。</td></tr><tr><td>コマ写真</td><td>映像の1枚を、明るさや大きさを変えずにそのまま切り出した画像。</td></tr></table></div></section>
+<p class="proc">解析手順 第2版 ・ 見本（架空の案件）</p>
+</div>
+</article>
+<div class="end"><a class="btn" href="index.html#form">ご相談・お見積もり</a>
+<p class="note" style="margin-top:14px"><a href="sample.html">解析報告書の見本（映像・録音）</a> ・ <a href="sample-houritsu.html">書面にそのまま付けられる形で、お渡しします</a> ・ <a href="index.html">解析のページへ戻る</a></p></div>
+</main>
+<footer><div class="wrap"><a href="/tokushoho.html">特定商取引法に基づく表記</a><a href="/terms.html">利用規約</a><a href="/privacy.html">プライバシーポリシー</a><p>© 2026 NOVE∞</p></div></footer>
+</body>
+</html>

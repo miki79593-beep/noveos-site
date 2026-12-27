@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解析（準備中） | NOVE∞</title>
+<meta name="description" content="持ち込まれた動画・音声・写真の解析と、言えないことを明記した報告書の作成。法律の判断・調査活動・画質の加工は行いません。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.kform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px;margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+.kform .full{grid-column:1/-1}
+.kf{display:flex;flex-direction:column;gap:6px;min-width:0}
+.kf>label,.kf>.lg{font-size:.92rem;font-weight:600}
+.kf .hint{font-size:.8rem;color:var(--mute);font-weight:400}
+.kform input[type=text],.kform input[type=email],.kform input[type=date],.kform select,.kform textarea{width:100%;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit;font-size:1rem;transition:border-color .15s,box-shadow .15s}
+.kform textarea{min-height:160px;resize:vertical}
+.kform ::placeholder{color:var(--mute);opacity:.6}
+.kform input:focus,.kform select:focus,.kform textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,160,220,.22)}
+.kform.tried :invalid{border-color:#e0405e}
+.kform .err{display:none;color:#e0405e;font-size:.82rem}
+.kform.tried .kf:has(:invalid) .err{display:block}
+.kform fieldset{border:0;padding:0;margin:0;min-width:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px 10px}
+.opts label{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:500;transition:border-color .15s,background .15s}
+.opts label:has(input:checked){border-color:var(--gold);background:rgba(255,170,0,.12)}
+.opts label:has(input:focus-visible){outline:2px solid var(--cyan);outline-offset:2px}
+.opts input{accent-color:var(--gold);margin:0}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;line-height:1.6}
+.chk input{width:18px;height:18px;margin-top:4px;accent-color:var(--gold);flex:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.kst{margin:12px 0 0;font-weight:600;min-height:1.2em}
+.kst.ok{color:#2fa56f}.kst.bad{color:#e0405e}
+.safe{border-left:3px solid var(--gold);padding:10px 14px;background:rgba(255,170,0,.08);border-radius:0 10px 10px 0}
+.khero{text-align:center;padding:56px 16px 48px;margin:24px 0 8px;border:1px solid var(--line);border-radius:20px;background:radial-gradient(120% 90% at 50% 0%,rgba(0,210,255,.16),transparent 60%),radial-gradient(80% 70% at 100% 100%,rgba(255,170,0,.12),transparent 60%),var(--card)}
+.khero h1{font-size:clamp(1.8rem,5.5vw,2.8rem);line-height:1.3;margin:.3em 0;letter-spacing:.04em}
+.khero h1 span{color:var(--gold)}
+.klead{max-width:560px;margin:0 auto;color:var(--mute)}.klead strong{color:var(--fg)}
+.kbadge{display:inline-block;margin:0;padding:2px 14px;border:1px solid var(--gold);color:var(--gold);border-radius:999px;font-size:.8rem;font-weight:700}
+.kcta{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:26px}
+.kbtn{background:var(--gold);color:#000}.kghost{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--mute)}
+main h2{margin-top:56px}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:16px}
+.kc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;transition:border-color .2s,transform .2s}
+.kc:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.kc svg{width:40px;height:40px;padding:8px;border-radius:10px;background:rgba(0,210,255,.12);stroke:var(--cyan);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kc h3{margin:12px 0 4px;font-size:1.05rem}.kc p{margin:0;color:var(--mute);font-size:.92rem;line-height:1.7}
+.knos{display:grid;gap:12px}
+.kn{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.kn .x{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(224,64,94,.15);color:#e0405e;font-weight:800}
+.kn h3{margin:0;font-size:1rem}.kn p{margin:2px 0 0;color:var(--mute);font-size:.92rem}
+.khonest{border-left:4px solid var(--cyan);background:rgba(0,210,255,.07);border-radius:0 14px 14px 0;padding:8px 20px}
+.kflow{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;counter-reset:none}
+.kflow li{position:relative;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 6px;font-weight:600;font-size:.92rem;line-height:1.5}
+.kflow li:not(:last-child)::after{content:"";position:absolute;right:-7px;top:50%;width:8px;height:8px;border-top:2px solid var(--gold);border-right:2px solid var(--gold);transform:translateY(-50%) rotate(45deg);z-index:1}
+.kflow b{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 8px;border-radius:50%;background:var(--gold);color:#000}
+.kflow small{display:block;color:var(--mute);font-weight:400;font-size:.76rem}
+.kprice{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.kprice .pl{color:var(--mute);font-size:.85rem}.kprice .pv{font-size:1.8rem;font-weight:800;color:var(--gold)}
+.kpro{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px}
+.kp{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--fg);border:1px solid var(--gold);border-radius:16px;padding:22px;background:linear-gradient(160deg,rgba(255,170,0,.13),transparent 60%),var(--card);transition:transform .2s}
+.kp:hover{transform:translateY(-2px)}.kp h3{margin:6px 0 0;font-size:1.2rem}.kp p{margin:0;color:var(--mute);font-size:.92rem;line-height:1.75;flex:1}.kp strong{color:var(--fg)}
+.kwho{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.kw{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.ki{flex:none;width:42px;height:42px;display:grid;place-items:center;font-size:1.3rem;border-radius:12px;background:rgba(255,170,0,.12)}
+.kw h3{margin:0;font-size:1rem}.kw p{margin:2px 0 0;color:var(--mute);font-size:.88rem;line-height:1.65}
+.ksg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+.ks{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--fg);background:linear-gradient(160deg,rgba(0,210,255,.10),transparent 55%),var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;transition:border-color .2s,transform .2s}
+.ks:hover{border-color:var(--gold);transform:translateY(-2px)}
+.ks h3{margin:4px 0 0;font-size:1.1rem}.ks p{margin:0;color:var(--mute);font-size:.9rem;flex:1}
+.kl{align-self:flex-start;font-size:.75rem;font-weight:700;color:#000;background:var(--cyan);border-radius:6px;padding:1px 8px}
+.km{color:var(--gold);font-weight:700;font-size:.9rem;margin-top:8px}
+@media (max-width:760px){.kflow{grid-template-columns:1fr 1fr}.kflow li::after{display:none}}
+@media (max-width:480px){.khero{padding:36px 14px 32px;border-radius:16px;margin-top:16px}.khero h1{font-size:1.65rem}.klead{font-size:.95rem}
+.kcta{flex-direction:column;gap:12px}.kcta .kbtn{width:100%;text-align:center;padding:14px}
+.kgrid{grid-template-columns:1fr;gap:12px}.kc{display:grid;grid-template-columns:40px 1fr;column-gap:14px;padding:16px}.kc svg{grid-row:span 2}.kc h3{margin:0 0 2px}
+main h2{margin-top:40px;font-size:1.3rem}.kn{padding:14px}.khonest{padding:4px 14px}.kflow li{padding:12px 4px;font-size:.88rem}.kprice .pv{font-size:1.5rem}}
+@media (max-width:640px){.kform{grid-template-columns:1fr;padding:18px}}
+</style>
+<style>
+/* novejapa.com トップと同じ見た目に上書き (2026-12-27) */
+main h2{font-size:1.5rem;margin:48px 0 20px}
+.khero{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;margin-top:0;padding-top:8px}
+.khero h1{letter-spacing:.14em}
+.kc,.kn,.kp,.kw,.ks,.kprice,.kflow li,.kform{border-radius:10px}
+.kc h3,.kp h3,.kw h3,.ks h3{color:var(--cyan)}
+.kp,.ks{background:var(--card);border-color:var(--line)}
+.kc:hover,.kp:hover,.ks:hover{transform:none}
+.kbtn{background:none;color:var(--gold)}.kbtn:hover{background:var(--gold);color:#000}
+.kbadge,.opts label{border-radius:8px}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/">NOVE<span>∞</span></a>
+  <button class="menu-btn" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+</div>
+<nav id="menu" hidden><a href="/kurumasona/">車ソナー</a><a href="https://novejapa.com/nove-fx-hub/">NOVE FX HUB</a><a href="index.html">解析（準備中）</a><a href="/#contact">お問い合わせ</a></nav>
+</header>
+<script>
+(function(){
+  var btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
+  function set(open){ menu.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  btn.addEventListener('click', function(){ set(menu.hidden); });
+  menu.addEventListener('click', function(e){ if (e.target.tagName === 'A') set(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') set(false); });
+})();
+</script>
+<main class="wrap doc">
+<section class="khero">
+<p class="kbadge">準備中</p>
+<h1>動画・音声・写真の<br><span>解析と報告書</span></h1>
+<p class="klead">お持ち込みのデータを解析し、<strong>わかったこと</strong>と<strong>わからないこと</strong>を分けて書いた報告書をお渡しします。</p>
+<div class="kcta"><a class="btn kbtn" href="#form">ご相談・お見積もり</a><a class="kghost" href="#flow">ご利用の流れ</a></div>
+</section>
+
+<h2>こんな方に</h2>
+<div class="kpro">
+<a class="kp" href="sample-houritsu.html#sD"><span class="ki" aria-hidden="true">⚖️</span><h3>弁護士の先生へ</h3><p>録音・映像を、書証にそのまま付けられる<strong>反訳書</strong>に。受け取りから返却まで指紋が一致した<strong>保全の記録</strong>と、立証の趣旨を空けた<strong>証拠説明書の下書き</strong>まで。</p><span class="km">見本D：反訳書一式を見る →</span></a>
+<a class="kp" href="sample-houritsu.html#sE"><span class="ki" aria-hidden="true">📜</span><h3>行政書士の先生へ</h3><p>告訴状・内容証明に添える<strong>事実経過の時系列表</strong>を、評価の言葉を入れずに。加工なしの<strong>コマ写真</strong>に時刻と指紋を添えます。</p><span class="km">見本E：時系列表を見る →</span></a>
+</div>
+<p class="note" style="margin-top:18px">ほかにも、こんな方に</p>
+<div class="kwho"><div class="kw"><span class="ki" aria-hidden="true">🔍</span><div><h3>探偵・調査会社</h3><p>撮った映像を第三者の立場で解析。報告書の客観性を補います。<br><a href="sample-gyoushu.html#sJ">見本Jを見る →</a></p></div></div><div class="kw"><span class="ki" aria-hidden="true">🏢</span><div><h3>社労士・企業の人事</h3><p>パワハラの録音を、話し手ごと・時刻ごとに整理します。<br><a href="sample-gyoushu.html#sF">見本Fを見る →</a></p></div></div><div class="kw"><span class="ki" aria-hidden="true">🚗</span><div><h3>交通事故の当事者</h3><p>ドライブレコーダーの映像から、接触の有無と距離の変化を。<br><a href="sample.html#sA">見本Aを見る →</a></p></div></div><div class="kw"><span class="ki" aria-hidden="true">🏥</span><div><h3>介護・保育の施設とご家族</h3><p>見守りカメラの映像で、何時に誰がどこにいたかを。<br><a href="sample-gyoushu.html#sG">見本Gを見る →</a></p></div></div><div class="kw"><span class="ki" aria-hidden="true">🔊</span><div><h3>近所の騒音トラブル</h3><p>音の大きさを時刻ごとに測り、表と図にします。<br><a href="sample-gyoushu.html#sH">見本Hを見る →</a></p></div></div><div class="kw"><span class="ki" aria-hidden="true">🎒</span><div><h3>いじめの記録を持つ保護者</h3><p>お子さまが持ち帰った録音を、聞き取れない所も含めて文字に。<br><a href="sample-gyoushu.html#sI">見本Iを見る →</a></p></div></div></div>
+
+<h2>報告書の見本</h2>
+<p class="note">条件の悪いデータでも解析できます。下の見本はすべて<strong>架空の案件</strong>です（実在の人物・事件とは関係ありません）。</p>
+<div class="ksg"><a class="ks" href="sample-houritsu.html#sD"><span class="kl" style="background:var(--gold)">見本D</span><h3>反訳書一式（弁護士向け）</h3><p>録音52分・4人・声の重なり。表紙・凡例・本文・保全の記録・証拠説明書の下書き。</p><span class="km">見本を見る →</span></a><a class="ks" href="sample-houritsu.html#sE"><span class="kl" style="background:var(--gold)">見本E</span><h3>時系列表（行政書士向け）</h3><p>夜の防犯カメラ18分。時刻・場所・映っていることだけの表とコマ写真。</p><span class="km">見本を見る →</span></a><a class="ks" href="sample.html#sA"><span class="kl">見本A</span><h3>ドライブレコーダー</h3><p>夜・対向車の光・雨粒。接触したか、車間距離はどう変わったか。</p><span class="km">見本を見る →</span></a><a class="ks" href="sample.html#sB"><span class="kl">見本B</span><h3>録音</h3><p>3人の声が重なり、空調の雑音も。誰が何秒に何を言ったか。</p><span class="km">見本を見る →</span></a><a class="ks" href="sample.html#sC"><span class="kl">見本C</span><h3>防犯カメラ2台</h3><p>画質が低く、2台の時計もずれている。人数と位置を時刻ごとに。</p><span class="km">見本を見る →</span></a><a class="ks" href="sample-gyoushu.html#sF"><span class="kl">見本F</span><h3>社労士・人事</h3><p>面談31分。話した長さと、指定の言い回しが出た時刻。</p><span class="km">見本を見る →</span></a><a class="ks" href="sample-gyoushu.html#sG"><span class="kl">見本G</span><h3>介護・保育</h3><p>夜間の見守りカメラ。職員が来た時刻と間隔。</p><span class="km">見本を見る →</span></a><a class="ks" href="sample-gyoushu.html#sH"><span class="kl">見本H</span><h3>騒音</h3><p>5日分の録音。大きな物音の日時と回数。</p><span class="km">見本を見る →</span></a><a class="ks" href="sample-gyoushu.html#sI"><span class="kl">見本I</span><h3>いじめの記録</h3><p>持ち帰った録音22分。聞き取れない所も示して文字に。</p><span class="km">見本を見る →</span></a><a class="ks" href="sample-gyoushu.html#sJ"><span class="kl">見本J</span><h3>探偵・調査会社</h3><p>撮影済みの映像4本。車が映る時刻と特徴の比べ。</p><span class="km">見本を見る →</span></a></div>
+
+<h2>行うこと</h2>
+<p class="note">対象は、お持ち込みいただいた動画・音声・写真のデータだけです。各項目に「言えないこと」を明記します。</p>
+<div class="kgrid"><div class="kc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg><h3>文字起こし</h3><p>誰が何を話したかを、話し手ごとに分けて文字にします。</p></div><div class="kc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2 1-3.8 2.6-4.6"/></svg><h3>人数と位置</h3><p>映っている人数と、それぞれが立っていた位置をまとめます。</p></div><div class="kc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V6a1.5 1.5 0 0 1 3 0v4M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V12M7 11a1.5 1.5 0 0 0-3 0v2c0 4 3 7 7 7h1c3.3 0 6-2.7 6-6v-4a1.5 1.5 0 0 0-3 0"/></svg><h3>接触の判定</h3><p>手などが触れたかどうかを、映像から確かめます。</p></div><div class="kc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M3 12l4-4M3 12l4 4M21 12l-4-4M21 12l-4 4"/></svg><h3>距離の推定</h3><p>人や物どうしの距離を、根拠つきで推定します。</p></div><div class="kc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg><h3>音の大きさ</h3><p>声や物音の大きさを測り、時刻ごとに示します。</p></div><div class="kc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><h3>データの保全</h3><p>受け取った時点の「データの指紋（SHA-256）」を記録し、後から同じデータか照合できます。</p></div></div>
+
+<h2>行わないこと</h2>
+<div class="knos"><div class="kn"><span class="x" aria-hidden="true">✕</span><div><h3>法律の判断</h3><p>違法かどうか、いくら請求できるかなどは判断しません。弁護士にご相談ください。</p></div></div><div class="kn"><span class="x" aria-hidden="true">✕</span><div><h3>調査活動</h3><p>尾行・聞き込み・現場の撮影は行いません（探偵業ではありません）。</p></div></div><div class="kn"><span class="x" aria-hidden="true">✕</span><div><h3>画質を作り変える加工</h3><p>AIの超解像など、元に無い情報を作り足す処理は使いません。</p></div></div></div>
+
+<h2>正直に申し上げること</h2>
+<div class="khonest">
+<p>📏 各解析の正解率は<strong>現在測定中</strong>です。確定した数字が出るまで、数字は載せません。</p>
+<p>⚖️ 断定できない時は、断定できないと報告書に書きます。</p>
+<p>🎞️ 映像や音声の状態によっては、判定できない項目が出ることがあります。</p>
+</div>
+
+<h2 id="flow">ご利用の流れ</h2>
+<ol class="kflow"><li><b>1</b><span>ご相談</span></li><li><b>2</b><span>お見積もり</span></li><li><b>3</b><span>データのお預かり<small>指紋を記録</small></span></li><li><b>4</b><span>解析</span></li><li><b>5</b><span>報告書のお渡し</span></li><li><b>6</b><span>返却または削除<small>保存は1年</small></span></li></ol>
+
+<h2>料金</h2>
+<div class="kprice"><span class="pl">料金</span><span class="pv">お見積もり</span><span class="note">データの量と知りたいことを伺ってから、事前に金額をお知らせします。</span></div>
+
+<h2 id="form">ご相談・お見積もりのご依頼</h2>
+<p class="safe">この画面ではファイルは送れません。データは、お見積もり後に安全な方法でお受け取りします。</p>
+<form id="kform" class="kform" novalidate>
+<div class="kf"><label for="k-name">お名前<span class="req">必須</span></label><input id="k-name" name="name" type="text" autocomplete="name" required maxlength="60"><span class="err">お名前を入力してください。</span></div>
+<div class="kf"><label for="k-email">連絡用メール<span class="req">必須</span></label><input id="k-email" name="email" type="email" autocomplete="email" required maxlength="254"><span class="err">メールアドレスの形式をご確認ください。</span></div>
+<fieldset class="kf full"><legend class="lg">ご依頼の種類<span class="req">必須</span></legend>
+<div class="opts"><label><input type="radio" name="kind" value="動画" required>動画</label><label><input type="radio" name="kind" value="音声">音声</label><label><input type="radio" name="kind" value="写真">写真</label><label><input type="radio" name="kind" value="複数">複数</label></div><span class="err">種類を選んでください。</span></fieldset>
+<div class="kf"><label for="k-amount">データの数と合計の長さ<span class="opt">任意</span></label><input id="k-amount" name="amount" type="text" maxlength="100" placeholder="例：動画3本・合計およそ40分"></div>
+<div class="kf"><label for="k-date">撮影日<span class="opt">任意</span></label><input id="k-date" name="date" type="date"><span class="hint">複数日にわたる場合は、下の自由記入欄に書いてください。</span></div>
+<div class="kf full"><label for="k-want">知りたいこと<span class="req">必須</span></label><textarea id="k-want" name="want" required minlength="10" maxlength="2000" placeholder="例：音声の中で誰が何を話しているか文字にしたい。映像の中の人数と、立っていた位置を知りたい。"></textarea><span class="err">10文字以上でご記入ください。</span></div>
+<div class="kf"><label for="k-due">希望の締め切り<span class="opt">任意</span></label><input id="k-due" name="due" type="date"></div>
+<div class="kf"><label for="k-role">ご依頼者の立場<span class="req">必須</span></label><select id="k-role" name="role" required><option value="">選択してください</option><option>本人</option><option>弁護士・法律事務所</option><option>その他</option></select><span class="err">立場を選んでください。</span></div>
+<div class="hp" aria-hidden="true"><label>空欄のままにしてください<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<div class="kf full"><label class="chk"><input id="k-a1" type="checkbox" required><span>法律の判断（違法かどうか、いくら請求できるか等）は行わないことを理解しました。<span class="req">必須</span></span></label>
+<label class="chk"><input id="k-a2" type="checkbox" required><span><a href="/privacy.html" target="_blank" rel="noopener">個人情報の取り扱い</a>（解析データの項目を含む）に同意します。<span class="req">必須</span></span></label><span class="err">2つとも確認が必要です。</span></div>
+<div class="kf full"><button class="btn" type="submit">送信する</button><p id="kst" class="kst" role="status" aria-live="polite"></p><p class="note" id="knote">「送信する」を押すと、入力内容を記載したメールがお使いのメールソフトで開きます。内容をご確認のうえ、そのまま送信してください。</p></div>
+</form>
+<script>
+(function(){
+  // トップページと同じ方式。URLを入れるとページ上で送信完了（空ならメールソフト方式）。
+  var FORM_ENDPOINT = '';
+  var TO = 'mymikiyuuzi@pm.me', THANKS = '/kaiseki/thanks.html';
+  var f = document.getElementById('kform'), st = document.getElementById('kst');
+  if (FORM_ENDPOINT) document.getElementById('knote').hidden = true;
+  function val(n){ var e = f.elements[n]; return e && e.value ? e.value.trim() : ''; }
+  f.addEventListener('submit', async function(e){
+    e.preventDefault(); st.className = 'kst';
+    if (val('website')) return;
+    f.classList.add('tried');
+    if (!f.checkValidity()) { var b = f.querySelector(':invalid'); if (b) b.focus(); st.textContent = '未入力の項目があります。赤枠をご確認ください。'; st.classList.add('bad'); return; }
+    var rows = [['お名前','name'],['連絡用メール','email'],['ご依頼の種類','kind'],['データの数と合計の長さ','amount'],['撮影日','date'],['希望の締め切り','due'],['ご依頼者の立場','role']];
+    var text = rows.map(function(r){ return r[0]+'：'+(val(r[1])||'（未記入）'); }).join('\n') + '\n\n【知りたいこと】\n' + val('want') + '\n\n【確認】法律の判断を行わないことを理解／個人情報の取り扱いに同意';
+    var subject = '[NOVE∞ 解析] ' + val('kind') + 'のご相談（' + val('name') + '様）';
+    if (!FORM_ENDPOINT) {
+      location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+      st.textContent = 'メールソフトを起動しました。開かない場合は ' + TO + ' 宛てに直接お送りください。'; st.classList.add('ok');
+      setTimeout(function(){ location.href = THANKS; }, 1500); return;
+    }
+    var btn = f.querySelector('button[type=submit]'); btn.disabled = true; st.textContent = '送信しています…';
+    try {
+      var r = await fetch(FORM_ENDPOINT, {method:'POST', headers:{'Accept':'application/json','Content-Type':'application/json'}, body: JSON.stringify({_subject: subject, email: val('email'), message: text})});
+      if (!r.ok) throw new Error(r.status);
+      location.href = THANKS;
+    } catch (x) { st.textContent = '送信できませんでした。お手数ですが ' + TO + ' 宛てに直接お送りください。'; st.classList.add('bad'); btn.disabled = false; }
+  });
+})();
+</script>
+
+<p class="note">個人情報の取り扱いは<a href="/privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+<p><a href="/">← トップへ戻る</a></p>
+</main>
+<footer><div class="wrap"><a href="/tokushoho.html">特定商取引法に基づく表記</a><a href="/terms.html">利用規約</a><a href="/privacy.html">プライバシーポリシー</a><p>© 2026 NOVE∞</p></div></footer>
+</body>
+</html>

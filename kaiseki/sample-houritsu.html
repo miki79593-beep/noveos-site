@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>書面にそのまま付けられる形で、お渡しします | NOVE∞</title>
+<meta name="description" content="架空の案件による解析報告書の見本。">
+<link rel="stylesheet" href="../style.css">
+<style>
+.wm{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:0}
+.wm span{transform:rotate(-24deg);font-size:clamp(2.2rem,9vw,6rem);font-weight:900;letter-spacing:.1em;color:var(--fg);opacity:.045;white-space:nowrap}
+main{position:relative;z-index:1}
+.top{padding:36px 0 8px}.top h1{margin:0;font-size:clamp(1.6rem,5vw,2.3rem)}
+.fic{display:inline-block;margin:10px 0 0;padding:6px 14px;border-radius:10px;background:rgba(255,170,0,.12);border:1px solid var(--gold);color:var(--gold);font-weight:700;font-size:.9rem}
+.tabs{position:sticky;top:58px;z-index:5;display:flex;gap:8px;padding:10px 0;background:var(--bg);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;text-decoration:none;color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-weight:600;font-size:.9rem;background:var(--card)}
+.tabs a:hover{border-color:var(--cyan)}
+.rep{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:28px 0;overflow:hidden;scroll-margin-top:120px}
+.cov{padding:24px 24px 18px;border-bottom:1px solid var(--line);background:linear-gradient(160deg,rgba(0,210,255,.12),transparent 60%)}
+.cov .no{font-size:.8rem;color:var(--mute)}
+.cov h2{margin:6px 0 4px;font-size:1.35rem}.cov h2::before{display:none}
+.cov .tag{display:inline-block;font-size:.75rem;font-weight:800;color:#000;background:var(--gold);border-radius:6px;padding:1px 8px;margin-right:8px;vertical-align:2px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;margin:14px 0 0;font-size:.85rem}
+.meta div{color:var(--mute)}.meta b{display:block;color:var(--fg);font-weight:600}
+.bd{padding:6px 24px 24px}
+.bd h3{font-size:1.02rem;margin:24px 0 10px;padding-left:10px;border-left:3px solid var(--cyan)}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.sum div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sum small{display:block;color:var(--mute);font-size:.78rem}.sum b{font-size:1.15rem}
+.ok{color:#2fbf7a}.ng{color:#e0405e}.un{color:var(--gold)}
+.tw{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;font-size:.88rem;min-width:420px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t th{color:var(--mute);font-weight:600;font-size:.8rem}
+table.t td.tm{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--cyan)}
+figure{margin:0;border:1px solid var(--line);border-radius:12px;padding:12px}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.8rem;color:var(--mute);margin-top:6px}
+svg text{fill:var(--mute);font-size:11px;font-family:inherit}
+.cant{background:rgba(224,64,94,.08);border:1px solid rgba(224,64,94,.35);border-radius:12px;padding:6px 16px}
+.cant li{margin:6px 0}
+.fp{font-family:ui-monospace,monospace;font-size:.78rem;word-break:break-all;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.fp span{color:var(--mute)}
+.proc{font-size:.8rem;color:var(--mute);margin-top:14px}
+.end{text-align:center;margin:36px 0 56px}
+@media (max-width:480px){.cov,.bd{padding-inline:14px}.tabs{top:54px}}
+@media print{.tabs,header.nav,footer{display:none}.rep{break-inside:avoid-page}}
+.kick{margin:0;color:var(--cyan);font-weight:700;letter-spacing:.08em}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0}
+.why div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.why b{display:block;margin-bottom:4px}.why span{color:var(--mute);font-size:.88rem;line-height:1.6}
+.law{font-size:.85rem;color:var(--mute);border-left:3px solid var(--cyan);padding:6px 12px;background:rgba(0,210,255,.06);border-radius:0 10px 10px 0}
+.paper{background:#fbfaf6;color:#1a1a1a;border-radius:6px;padding:26px 22px;box-shadow:0 6px 24px rgba(0,0,0,.35);font-family:"Noto Serif JP","Yu Mincho",serif}
+.paper .pc{text-align:center;font-size:1.4rem;letter-spacing:.6em;margin:0 0 18px;font-weight:700}
+.pt{width:100%;border-collapse:collapse;font-size:.9rem}.pt th,.pt td{border:1px solid #999;padding:8px 10px;text-align:left;vertical-align:top}
+.pt th{width:30%;background:#eeebe2;font-weight:600}
+.mono{font-family:ui-monospace,monospace;font-size:.72rem;word-break:break-all}
+.blank{color:#b36b00!important;font-style:italic}
+.hz td:nth-child(2){font-weight:700;color:var(--gold);text-align:center;width:3em}
+.chain{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.st{position:relative;display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:.82rem;color:var(--mute)}
+.st b{color:var(--fg);font-size:.95rem}.st em{font-style:normal;font-weight:700;margin-top:4px}
+.okm{color:#2fbf7a}
+.frames{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.frames figure{padding:6px}.frames svg text{fill:#fff;font-size:9px}
+.nouhin{border:0;padding-block:20px 0}
+.nh{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.nh div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.nh b{display:block;color:var(--gold);font-size:1.1rem}.nh span{color:var(--mute);font-size:.86rem}
+@media (max-width:640px){.chain,.frames{grid-template-columns:1fr 1fr}.paper{padding:18px 12px}.pt th{width:36%}}
+@media print{.wm span{opacity:.08}.paper{box-shadow:none;border:1px solid #999}}
+</style>
+<style>
+/* novejapa.com トップと同じ見た目に上書き (2026-12-27) */
+main h2{font-size:1.5rem;margin:48px 0 20px}
+.khero{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;margin-top:0;padding-top:8px}
+.khero h1{letter-spacing:.14em}
+.kc,.kn,.kp,.kw,.ks,.kprice,.kflow li,.kform{border-radius:10px}
+.kc h3,.kp h3,.kw h3,.ks h3{color:var(--cyan)}
+.kp,.ks{background:var(--card);border-color:var(--line)}
+.kc:hover,.kp:hover,.ks:hover{transform:none}
+.kbtn{background:none;color:var(--gold)}.kbtn:hover{background:var(--gold);color:#000}
+.kbadge,.opts label{border-radius:8px}
+</style>
+<style>
+.rep section.ch{padding:0;margin:0;border:0;background:none}.ch>h3{margin-top:30px}
+.t th{white-space:nowrap}
+.lv{font-weight:700;text-align:center;width:3.4em;white-space:nowrap}.lv0{color:#2fbf7a}.lv1{color:var(--gold)}.lv2{color:#e0405e}
+.pdfl{margin:14px 0 0}
+.paper table{color:#1a1a1a}
+.fpt{margin-top:6px}.fpt th{color:#1a1a1a}.fpt td{word-break:break-all}
+.tabs{flex-wrap:wrap;position:static}
+.sum{margin-bottom:12px}
+@media print{
+ @page{size:A4;margin:12mm}
+ :root{--bg:#fff;--card:#fff;--fg:#111;--mute:#444;--line:#bbb;--cyan:#05647a;--gold:#8a5a00;--text:#111}
+ html,body{background:#fff!important;color:#111!important}
+ body{font-size:11px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .tabs,header.nav,footer,.top,.end,.pdfl,.nouhin{display:none!important}
+ main.wrap{max-width:none;padding:0}
+ .rep{border:0;margin:0;overflow:visible;break-inside:auto;background:#fff}
+ .cov{background:none}.tw{overflow:visible}table.t{min-width:0}
+ .rep section.ch,.tw,tr,figure,.sum,.chain,.paper,.cant{break-inside:avoid}
+ .ch>h3{margin-top:18px}
+ .wm{z-index:5!important;pointer-events:none}.wm span{opacity:.07!important;color:#000!important}
+ h3,p>b{break-after:avoid}
+ .frames{grid-template-columns:repeat(4,1fr)}.chain{grid-template-columns:repeat(4,1fr)}
+ .st b{color:#111}
+}
+</style>
+</head>
+<body>
+<div class="wm" aria-hidden="true"><span>見本（架空の案件）</span></div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/">NOVE<span>∞</span></a>
+  <button class="menu-btn" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+</div>
+<nav id="menu" hidden><a href="/kurumasona/">車ソナー</a><a href="https://novejapa.com/nove-fx-hub/">NOVE FX HUB</a><a href="index.html">解析（準備中）</a><a href="/#contact">お問い合わせ</a></nav>
+</header>
+<script>
+(function(){
+  var btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
+  function set(open){ menu.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  btn.addEventListener('click', function(){ set(menu.hidden); });
+  menu.addEventListener('click', function(e){ if (e.target.tagName === 'A') set(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') set(false); });
+})();
+</script>
+<main class="wrap">
+<div class="top"><h1>書面にそのまま付けられる形で、お渡しします</h1>
+<p class="fic">⚠️ D・Eの2件とも架空の案件です。人物・会社・場所・数値はすべて見本用に作ったもので、実在の事件とは関係ありません。</p>
+<p class="note">わかることとわからないことを分けて書きます。法律の判断は行いません。</p><div class="why">
+<div><b>📄 そのまま使える</b><span>反訳書・時系列表をPDF（提出用）とWord（書き直し用）で</span></div>
+<div><b>🔒 変わっていない証明</b><span>受け取りから返却まで、各段階でデータの指紋が一致したことを表に</span></div>
+<div><b>🚫 判断はしない</b><span>違法かどうか・立証の趣旨は先生が書く欄として空けておきます</span></div>
+</div>
+<p class="law">反訳書を書証として出した側は、相手方から求められると録音データを渡す必要があります（民事訴訟規則144条）。お渡しする複製は、原本と指紋が一致することを記録しています。</p></div>
+<nav class="tabs" aria-label="見本の切り替え"><a href="#sD">D 反訳書一式</a><a href="#sE">E 時系列表</a><a href="#nouhin">お渡しする物</a></nav>
+<article class="rep" id="sD">
+<div class="cov">
+<div class="no">見本D ・ 弁護士の先生向け ・ 架空の案件</div>
+<h2><span class="tag">見本</span>職場の面談の録音（52分）→ 反訳書一式</h2>
+<div class="meta"><div>データ<b>ICレコーダーの録音 1本・52分08秒</b></div><div>条件<b>4人・声の重なり・空調の音・机を叩く音</b></div><div>知りたいこと<b>反訳書・保全の記録・証拠説明書の下書き</b></div></div>
+<p class="pdfl"><a class="btn" href="pdf/sample-D.pdf" target="_blank" rel="noopener">PDFで見る</a></p>
+</div>
+<div class="bd">
+<section class="ch" data-ch="1"><h3>① 表紙</h3><div class="paper"><p class="pc">反　訳　書</p><table class="pt"><tr><th>件名</th><td>職場の面談の録音（52分）→ 反訳書一式</td></tr><tr><th>報告書番号</th><td>SAMPLE-D（架空の案件）</td></tr><tr><th>ご依頼者</th><td>法律事務所（依頼者ご本人の録音）</td></tr><tr><th>対象データ</th><td>ICレコーダーの録音 1本・52分08秒</td></tr><tr><th>作成日</th><td>2026年11月6日（見本の日付）</td></tr><tr><th>作成者</th><td>NOVE∞ 解析担当</td></tr></table></div></section>
+<section class="ch" data-ch="2"><h3>② 依頼内容と預かったデータ</h3><p><b>知りたいこと</b></p><ol><li>面談の全部を反訳書にする</li><li>データが変わっていないことを記録する</li><li>証拠説明書の下書きを作る</li></ol><div class="tw"><table class="t"><tr><th>お預かりしたデータ</th><th>長さ・大きさ</th><th>状態</th></tr><tr><td>面談_0612.wav</td><td>52分08秒・1チャンネル</td><td>空調の音あり</td></tr></table></div></section>
+<section class="ch" data-ch="3"><h3>③ 解析の手順と使った方法</h3><div class="tw"><table class="t"><tr><th>順</th><th>手順</th><th>行ったこと</th></tr><tr><td class="tm">1</td><td>受け取り</td><td>データの指紋を記録し、複製を作る。解析は複製だけに行う</td></tr><tr><td class="tm">2</td><td>文字起こし</td><td>3種類の方法で別々に文字にし、食い違う所を人が聞き直す</td></tr><tr><td class="tm">3</td><td>話し手の区別</td><td>声の違いと会話の流れで分ける。名前はご依頼者の指定に従う</td></tr><tr><td class="tm">4</td><td>書式そろえ</td><td>凡例に従って、時刻・話し手・発言の形にそろえる</td></tr><tr><td class="tm">5</td><td>確認と報告</td><td>数字と時刻を元データで見直し、確かさを付けて書く。最後に指紋をもう一度照合する</td></tr></table></div></section>
+<section class="ch" data-ch="4"><h3>④ 要約</h3><div class="sum"><div><small>話し手</small><b>4人（Ａ〜Ｄ）</b></div><div><small>反訳の範囲</small><b>00:00:00〜00:52:08（全部）</b></div><div><small>聞き取れない所</small><b data-sum="un_n">4か所</b></div><div><small>聞き取れない長さの合計</small><b data-sum="un_s">11.4秒</b></div></div><div class="tw"><table class="t"><tr><th>知りたいこと</th><th>答え</th><th>確かさ</th></tr><tr><td>全部の反訳</td><td>全文は別冊。この見本は主な場面の抜粋です</td><td class="lv lv1">中</td></tr><tr><td>保全</td><td>4つの段階すべてで指紋が一致</td><td class="lv lv0">高</td></tr><tr><td>証拠説明書</td><td>立証の趣旨などは空欄の下書き</td><td class="lv lv0">高</td></tr></table></div></section>
+<section class="ch" data-ch="5"><h3>⑤ 反訳の凡例と本文（抜粋）</h3><p class="note">確かさ：<b class="lv0">高</b>＝映像・音にはっきり残っている／<b class="lv1">中</b>＝条件が悪い部分があり、幅をもって言える／<b class="lv2">低</b>＝手がかりが少なく、参考まで。</p><div class="tw"><table class="t"><tr><th>書き方</th><th>意味</th></tr><tr><td>Ａ・Ｂ・Ｃ・Ｄ</td><td>話し手。Ａ＝課長（ご依頼者の指定）、Ｂ＝ご依頼者、Ｃ＝人事担当（ご依頼者の指定）、Ｄ＝不明</td></tr><tr><td>〔聞き取れない 1.8秒〕</td><td>聞き取れなかった所。推測で埋めず、長さだけ書く</td></tr><tr><td>〔重なり〕</td><td>2人以上の声が同時に出ている所</td></tr><tr><td>〔机を叩く音〕</td><td>言葉ではない音。種類が分かる時だけ書く</td></tr><tr><td>（間 4秒）</td><td>3秒以上の沈黙</td></tr></table></div><div class="tw"><table class="t"><tr><th>時刻</th><th>話し手</th><th>発言</th><th>確かさ</th></tr><tr><td class="tm">00:00:12</td><td>Ａ</td><td>じゃあ、始めます。録音はしてないね。</td><td class="lv lv0">高</td></tr><tr><td class="tm">00:08:14</td><td>Ｂ</td><td>その日は〔聞き取れない 2.4秒〕におりました。</td><td class="lv lv1">中</td></tr><tr><td class="tm">00:19:50</td><td>Ｄ</td><td>〔聞き取れない 4.0秒〕</td><td class="lv lv2">低</td></tr><tr><td class="tm">00:31:02</td><td>Ａ</td><td>で、先週の件。報告がなかったよね。</td><td class="lv lv0">高</td></tr><tr><td class="tm">00:31:06</td><td>Ｂ</td><td>メールではお送りしています。６日の夕方に。</td><td class="lv lv0">高</td></tr><tr><td class="tm">00:31:09</td><td>Ａ</td><td>見てないよ、そんなの。〔机を叩く音〕</td><td class="lv lv0">高</td></tr><tr><td class="tm">00:31:11</td><td>Ｂ</td><td>〔重なり〕いえ、送信の記録が〔聞き取れない 1.8秒〕</td><td class="lv lv1">中</td></tr><tr><td class="tm">00:31:15</td><td>Ｃ</td><td>（間 4秒）…確認しますね、こちらで。</td><td class="lv lv0">高</td></tr><tr><td class="tm">00:31:22</td><td>Ａ</td><td>確認とかいいから。次やったら分かってるよね。</td><td class="lv lv0">高</td></tr><tr><td class="tm">00:44:37</td><td>Ｃ</td><td>記録は〔聞き取れない 3.2秒〕ということで。</td><td class="lv lv1">中</td></tr></table></div><p><b>聞き取れない所の一覧</b></p><div class="tw"><table class="t" data-t="unclear"><tr><th>時刻</th><th>長さ（秒）</th></tr><tr><td class="tm">00:08:14</td><td>2.4</td></tr><tr><td class="tm">00:19:50</td><td>4</td></tr><tr><td class="tm">00:31:11</td><td>1.8</td></tr><tr><td class="tm">00:44:37</td><td>3.2</td></tr></table></div><p><b>証拠説明書の下書き</b></p><div class="tw"><table class="t"><tr><th>号証</th><th>標目</th><th>原本・写し</th><th>作成日</th><th>作成者</th><th>立証の趣旨</th></tr><tr><td><span class="blank">甲　</span></td><td>録音データ（面談）</td><td>原本</td><td>（録音日）</td><td><span class="blank">（先生がご記入）</span></td><td><span class="blank">（先生がご記入）</span></td></tr><tr><td><span class="blank">甲　</span></td><td>上記の反訳書</td><td>原本</td><td>2026年11月6日</td><td>NOVE∞</td><td><span class="blank">（先生がご記入）</span></td></tr></table></div></section>
+<section class="ch" data-ch="6"><h3>⑥ 図</h3><figure><svg viewBox="0 0 600 136" role="img" aria-label="話し手ごとの時間帯"><text x="4" y="28">Ａ 課長</text><line x1="70" y1="24" x2="585" y2="24" stroke="currentColor" opacity=".12"/><rect x="104.3" y="16" width="51.5" height="16" rx="3" fill="#00d2ff"/><rect x="224.5" y="16" width="34.3" height="16" rx="3" fill="#00d2ff"/><rect x="447.7" y="16" width="68.7" height="16" rx="3" fill="#00d2ff"/><text x="4" y="62">Ｂ 依頼者</text><line x1="70" y1="58" x2="585" y2="58" stroke="currentColor" opacity=".12"/><rect x="173.0" y="50" width="51.5" height="16" rx="3" fill="#ffaa00"/><rect x="258.8" y="50" width="51.5" height="16" rx="3" fill="#ffaa00"/><text x="4" y="96">Ｃ 人事</text><line x1="70" y1="92" x2="585" y2="92" stroke="currentColor" opacity=".12"/><rect x="396.2" y="84" width="51.5" height="16" rx="3" fill="#9b7bff"/><text x="58.0" y="132">31:00</text><text x="315.5" y="132">31:15</text><text x="545.0" y="132">31:30</text></svg><figcaption>00:31:00〜00:31:30 に誰が話していたか（本文の該当場面）。</figcaption></figure></section>
+<section class="ch" data-ch="7"><h3>⑦ 言えること・言えないこと</h3><div class="tw"><table class="t"><tr><th>言えること</th><th>確かさ</th></tr><tr><td>00:31:06に、Ｂが「６日の夕方にメールで送った」と述べている</td><td class="lv lv0">高</td></tr><tr><td>00:31:09に机を叩く音がある</td><td class="lv lv0">高</td></tr><tr><td>00:31:22のＡの発言は、言葉どおり聞き取れる</td><td class="lv lv0">高</td></tr></table></div><ul class="cant"><li>録音が編集されているかどうかは、この解析の範囲外です。</li><li>Ａ・Ｃが誰なのかは、声だけでは決められません。</li><li>〔聞き取れない〕の所は、何と言ったかを推測しません。</li><li>発言が違法かどうか・どんな意味を持つかは判断しません。</li></ul></section>
+<section class="ch" data-ch="8"><h3>⑧ 保全の記録</h3><div class="chain"><div class="st"><b>1 受け取り</b><span>11/02 14:05</span><span>手渡し</span><em class="okm">指紋を記録</em></div><div class="st"><b>2 複製</b><span>11/02 14:09</span><span>解析用の複製を作成</span><em class="okm">一致 ✓</em></div><div class="st"><b>3 解析後</b><span>11/05 18:40</span><span>元データを再確認</span><em class="okm">一致 ✓</em></div><div class="st"><b>4 返却</b><span>11/06 10:15</span><span>元データを返却</span><em class="okm">一致 ✓</em></div></div><p><b>指紋の一覧（SHA-256・見本の値）</b></p><table class="pt fpt"><tr><th>面談_0612.wav</th><td class="mono">3bbde3140bb84db70eec2fb39e8aca4bbe4275f8b5c776d90a5e8492ac8f98dc</td></tr></table><p class="note">解析は複製だけに対して行い、元データには書き込んでいません。日付と値は見本です。</p></section>
+<section class="ch" data-ch="9"><h3>⑨ 用語の説明</h3><div class="tw"><table class="t"><tr><th>言葉</th><th>意味</th></tr><tr><td>データの指紋（SHA-256）</td><td>データから計算する64文字の値。1文字でも中身が変わると別の値になるので、同じデータかを照合できます。</td></tr><tr><td>確かさ（高・中・低）</td><td>解析担当が、その項目の手がかりの残り方を3段階で示したもの。確率や正解率ではありません。</td></tr><tr><td>甲・乙・丙（Ａ・Ｂ・Ｃ）</td><td>話し手を区別するための記号。声だけで氏名は決めません。</td></tr><tr><td>〔聞き取れない〕</td><td>言葉が判別できない所。推測で埋めず、長さだけを書きます。</td></tr></table></div></section>
+<p class="proc">解析手順 第2版 ・ 見本（架空の案件）</p>
+</div>
+</article><article class="rep" id="sE">
+<div class="cov">
+<div class="no">見本E ・ 行政書士の先生向け ・ 架空の案件</div>
+<h2><span class="tag">見本</span>駐車場の防犯カメラ → 書類に付ける時系列表</h2>
+<div class="meta"><div>データ<b>防犯カメラ1台・夜・18分</b></div><div>条件<b>街灯だけ・画面の端・車の影</b></div><div>知りたいこと<b>時系列表とコマ写真</b></div></div>
+<p class="pdfl"><a class="btn" href="pdf/sample-E.pdf" target="_blank" rel="noopener">PDFで見る</a></p>
+</div>
+<div class="bd">
+<section class="ch" data-ch="1"><h3>① 表紙</h3><div class="paper"><p class="pc">事実経過の時系列表</p><table class="pt"><tr><th>件名</th><td>駐車場の防犯カメラ → 書類に付ける時系列表</td></tr><tr><th>報告書番号</th><td>SAMPLE-E（架空の案件）</td></tr><tr><th>ご依頼者</th><td>行政書士事務所（依頼者のカメラの映像）</td></tr><tr><th>対象データ</th><td>防犯カメラ1台・夜・18分</td></tr><tr><th>作成日</th><td>2026年11月6日（見本の日付）</td></tr><tr><th>作成者</th><td>NOVE∞ 解析担当</td></tr></table></div></section>
+<section class="ch" data-ch="2"><h3>② 依頼内容と預かったデータ</h3><p><b>知りたいこと</b></p><ol><li>いつ・どこで・何が映っているかの時系列表</li><li>加工していないコマ写真</li><li>車に触れたかどうか</li></ol><div class="tw"><table class="t"><tr><th>お預かりしたデータ</th><th>長さ・大きさ</th><th>状態</th></tr><tr><td>駐車場カメラの映像</td><td>18分00秒・1280×720</td><td>夜・街灯のみ</td></tr></table></div></section>
+<section class="ch" data-ch="3"><h3>③ 解析の手順と使った方法</h3><div class="tw"><table class="t"><tr><th>順</th><th>手順</th><th>行ったこと</th></tr><tr><td class="tm">1</td><td>受け取り</td><td>データの指紋を記録し、複製を作る。解析は複製だけに行う</td></tr><tr><td class="tm">2</td><td>コマの確認</td><td>映像を1コマずつに分け、動きのある区間を人が見直す</td></tr><tr><td class="tm">3</td><td>位置と距離</td><td>画面の中の大きさが分かる物を物差しにして、幅で見積もる</td></tr><tr><td class="tm">4</td><td>コマの切り出し</td><td>時刻を付けて、加工せずに画像にする</td></tr><tr><td class="tm">5</td><td>確認と報告</td><td>数字と時刻を元データで見直し、確かさを付けて書く。最後に指紋をもう一度照合する</td></tr></table></div></section>
+<section class="ch" data-ch="4"><h3>④ 要約</h3><div class="sum"><div><small>映っていた人物</small><b>1人（人物1）</b></div><div><small>画面にいた長さ</small><b data-sum="stay">2分47秒</b></div><div><small>コマ写真</small><b data-sum="frames">4枚</b></div><div><small>車への接触</small><b><span class="un">判定できない</span></b></div></div><div class="tw"><table class="t"><tr><th>知りたいこと</th><th>答え</th><th>確かさ</th></tr><tr><td>時系列</td><td>下の表の4場面</td><td class="lv lv0">高</td></tr><tr><td>コマ写真</td><td>4枚（加工なし）</td><td class="lv lv0">高</td></tr><tr><td>車に触れたか</td><td>車の影で判定できません</td><td class="lv lv0">高</td></tr></table></div></section>
+<section class="ch" data-ch="5"><h3>⑤ 事実経過の時系列表</h3><p class="note">確かさ：<b class="lv0">高</b>＝映像・音にはっきり残っている／<b class="lv1">中</b>＝条件が悪い部分があり、幅をもって言える／<b class="lv2">低</b>＝手がかりが少なく、参考まで。</p><p class="note">「時刻・場所・映っていること」を書きます。気持ちや評価の言葉（例：「悪質な」）は入れていません。</p><div class="tw"><table class="t" data-t="frames"><tr><th>時刻</th><th>場所（画面の位置）</th><th>映っていること</th><th>コマ</th><th>確かさ</th></tr><tr><td class="tm">22:41:05</td><td>入口（左上）</td><td>人物1が歩いて入る。黒い上着、右手に袋</td><td style="white-space:nowrap">写真1</td><td class="lv lv0">高</td></tr><tr><td class="tm">22:42:30</td><td>白い車の横（中央）</td><td>人物1が白い車の運転席側で立ち止まる</td><td style="white-space:nowrap">写真2</td><td class="lv lv0">高</td></tr><tr><td class="tm">22:42:31〜22:43:10</td><td>同上</td><td>人物1の右腕が車体の方へ3回動く。手と車体が触れたかは判定できない（車の影）</td><td style="white-space:nowrap">写真3</td><td class="lv lv1">中</td></tr><tr><td class="tm">22:43:52</td><td>入口（左上）</td><td>人物1が出ていく。袋は持っていない</td><td style="white-space:nowrap">写真4</td><td class="lv lv1">中</td></tr></table></div></section>
+<section class="ch" data-ch="6"><h3>⑥ 図</h3><div class="frames"><figure><svg viewBox="0 0 160 100" role="img" aria-label="写真1"><rect width="160" height="100" fill="#0b0f1a"/><circle cx="30" cy="22" r="14" fill="#ffaa00" opacity=".25"/><rect x="78" y="50" width="56" height="30" rx="6" fill="#ccd"/><rect x="34" y="36" width="10" height="28" rx="4" fill="#9aa"/><text x="6" y="94">22:41:05</text></svg><figcaption>写真1</figcaption></figure><figure><svg viewBox="0 0 160 100" role="img" aria-label="写真2"><rect width="160" height="100" fill="#0b0f1a"/><circle cx="30" cy="22" r="14" fill="#ffaa00" opacity=".25"/><rect x="78" y="50" width="56" height="30" rx="6" fill="#ccd"/><rect x="66" y="36" width="10" height="28" rx="4" fill="#9aa"/><text x="6" y="94">22:42:30</text></svg><figcaption>写真2</figcaption></figure><figure><svg viewBox="0 0 160 100" role="img" aria-label="写真3"><rect width="160" height="100" fill="#0b0f1a"/><circle cx="30" cy="22" r="14" fill="#ffaa00" opacity=".25"/><rect x="78" y="50" width="56" height="30" rx="6" fill="#ccd"/><rect x="66" y="36" width="10" height="28" rx="4" fill="#9aa"/><rect x="70" y="40" width="24" height="34" fill="#000" opacity=".75"/><text x="6" y="94">22:42:31</text></svg><figcaption>写真3</figcaption></figure><figure><svg viewBox="0 0 160 100" role="img" aria-label="写真4"><rect width="160" height="100" fill="#0b0f1a"/><circle cx="30" cy="22" r="14" fill="#ffaa00" opacity=".25"/><rect x="78" y="50" width="56" height="30" rx="6" fill="#ccd"/><rect x="22" y="36" width="10" height="28" rx="4" fill="#9aa"/><text x="6" y="94">22:43:52</text></svg><figcaption>写真4</figcaption></figure></div><p class="note">図は見本用の絵です。実際は映像のコマをそのまま切り出し、1枚ずつ時刻と指紋を添えます。</p><figure><svg viewBox="0 0 600 102" role="img" aria-label="画面にいた時間"><text x="4" y="28">画面内</text><line x1="70" y1="24" x2="585" y2="24" stroke="currentColor" opacity=".12"/><rect x="70.0" y="16" width="515.0" height="16" rx="3" fill="#00d2ff"/><text x="4" y="62">車の横</text><line x1="70" y1="58" x2="585" y2="58" stroke="currentColor" opacity=".12"/><rect x="332.1" y="50" width="123.4" height="16" rx="3" fill="#ffaa00"/><text x="58.0" y="98">22:41:05</text><text x="320.1" y="98">22:42:30</text><text x="545.0" y="98">22:43:52</text></svg><figcaption>人物1が画面にいた時間と、車の横にいた時間。</figcaption></figure></section>
+<section class="ch" data-ch="7"><h3>⑦ 言えること・言えないこと</h3><div class="tw"><table class="t"><tr><th>言えること</th><th>確かさ</th></tr><tr><td>22:41:05に入り、22:43:52に出ていく人物が映っている</td><td class="lv lv0">高</td></tr><tr><td>車の横で右腕が3回動いている</td><td class="lv lv1">中</td></tr><tr><td>入る時は持っていた袋が、出る時は見えない</td><td class="lv lv1">中</td></tr></table></div><ul class="cant"><li>人物1が誰なのかは特定しません（顔が映っていません）。</li><li>22:42:31〜22:43:10に手と車体が触れたかは判定できません。</li><li>カメラの時計が正しいかは、別の記録との照合が必要です。</li><li>何かの罪にあたるかは判断しません。</li></ul></section>
+<section class="ch" data-ch="8"><h3>⑧ 保全の記録</h3><div class="chain"><div class="st"><b>1 受け取り</b><span>11/02 14:05</span><span>手渡し</span><em class="okm">指紋を記録</em></div><div class="st"><b>2 複製</b><span>11/02 14:09</span><span>解析用の複製を作成</span><em class="okm">一致 ✓</em></div><div class="st"><b>3 解析後</b><span>11/05 18:40</span><span>元データを再確認</span><em class="okm">一致 ✓</em></div><div class="st"><b>4 返却</b><span>11/06 10:15</span><span>元データを返却</span><em class="okm">一致 ✓</em></div></div><p><b>指紋の一覧（SHA-256・見本の値）</b></p><table class="pt fpt"><tr><th>駐車場カメラの映像</th><td class="mono">19ee32b5ecb64bb50faa3a61898c26f35c13b2f9554b23f950f5bf662da16d00</td></tr></table><p class="note">解析は複製だけに対して行い、元データには書き込んでいません。日付と値は見本です。</p></section>
+<section class="ch" data-ch="9"><h3>⑨ 用語の説明</h3><div class="tw"><table class="t"><tr><th>言葉</th><th>意味</th></tr><tr><td>データの指紋（SHA-256）</td><td>データから計算する64文字の値。1文字でも中身が変わると別の値になるので、同じデータかを照合できます。</td></tr><tr><td>確かさ（高・中・低）</td><td>解析担当が、その項目の手がかりの残り方を3段階で示したもの。確率や正解率ではありません。</td></tr><tr><td>コマ写真</td><td>映像の1枚を、明るさや大きさを変えずにそのまま切り出した画像。</td></tr><tr><td>人物1・人物2</td><td>映っている人を区別するための番号。顔などから誰かを特定はしません。</td></tr><tr><td>時計のずれ</td><td>カメラや機器が表示する時刻と実際の時刻の差。同じ出来事が映る場面から合わせます。</td></tr></table></div></section>
+<p class="proc">解析手順 第2版 ・ 見本（架空の案件）</p>
+</div>
+</article>
+<section id="nouhin" class="nouhin">
+<h2>お渡しする物</h2>
+<div class="nh">
+<div><b>PDF</b><span>そのまま提出・添付する用</span></div>
+<div><b>Word</b><span>先生が書き足し・直しをする用</span></div>
+<div><b>CSV</b><span>時系列表を表計算で並べ替える用</span></div>
+<div><b>指紋の記録</b><span>保全の4段階を1枚に</span></div>
+</div>
+</section>
+<div class="end"><a class="btn" href="index.html#form">ご相談・お見積もり</a>
+<p class="note" style="margin-top:14px"><a href="sample.html">解析報告書の見本（映像・録音）</a> ・ <a href="sample-gyoushu.html">お仕事・お困りごと別の見本</a> ・ <a href="index.html">解析のページへ戻る</a></p></div>
+</main>
+<footer><div class="wrap"><a href="/tokushoho.html">特定商取引法に基づく表記</a><a href="/terms.html">利用規約</a><a href="/privacy.html">プライバシーポリシー</a><p>© 2026 NOVE∞</p></div></footer>
+</body>
+</html>
